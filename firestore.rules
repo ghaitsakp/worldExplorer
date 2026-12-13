@@ -1,0 +1,293 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidStringList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is string);
+    }
+
+    function isValidDailyMissions(dm) {
+      return dm is map &&
+        dm.keys().hasAll([
+          'date',
+          'countriesVisitedToday',
+          'historyQuestionsAnsweredToday',
+          'flagsGuessedToday',
+          'claimedMissions'
+        ]) &&
+        dm.keys().hasOnly([
+          'date',
+          'countriesVisitedToday',
+          'historyQuestionsAnsweredToday',
+          'flagsGuessedToday',
+          'claimedMissions'
+        ]) &&
+        dm.date is string && dm.date.size() >= 8 && dm.date.size() <= 16 &&
+        isValidStringList(dm.countriesVisitedToday, 60) &&
+        dm.historyQuestionsAnsweredToday is int && dm.historyQuestionsAnsweredToday >= 0 && dm.historyQuestionsAnsweredToday <= 1000 &&
+        isValidStringList(dm.flagsGuessedToday, 60) &&
+        isValidStringList(dm.claimedMissions, 10);
+    }
+
+    function isValidSettings(s) {
+      return s is map &&
+        s.keys().hasAll([
+          'soundEffects',
+          'backgroundMusic',
+          'narrationVoice',
+          'reduceMotion',
+          'largeText',
+          'dailyScreenTimeLimitMinutes'
+        ]) &&
+        s.keys().hasOnly([
+          'soundEffects',
+          'backgroundMusic',
+          'narrationVoice',
+          'reduceMotion',
+          'largeText',
+          'dailyScreenTimeLimitMinutes'
+        ]) &&
+        s.soundEffects is bool &&
+        s.backgroundMusic is bool &&
+        s.narrationVoice is bool &&
+        s.reduceMotion is bool &&
+        s.largeText is bool &&
+        s.dailyScreenTimeLimitMinutes is int &&
+        s.dailyScreenTimeLimitMinutes >= 0 &&
+        s.dailyScreenTimeLimitMinutes <= 240;
+    }
+
+    function isValidExplorerProfile(data, userId) {
+      return data.keys().hasAll([
+        'ownerId',
+        'playerName',
+        'avatarId',
+        'hasCompletedOnboarding',
+        'xp',
+        'coins',
+        'stars',
+        'visitedCountries',
+        'completedChapters',
+        'completedCountryAdventures',
+        'masteredQuizCountries',
+        'masteredMiniGames',
+        'guessedFlags',
+        'foundCountries',
+        'matchedLandmarksCount',
+        'completedTimelines',
+        'completedCultureChallenges',
+        'historyQuestionsAnswered',
+        'correctQuizAnswers',
+        'totalQuizQuestions',
+        'unlockedAchievements',
+        'lastCountryId',
+        'totalLearningSeconds',
+        'dailySeconds',
+        'dailyMissions',
+        'settings',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'ownerId',
+        'playerName',
+        'avatarId',
+        'hasCompletedOnboarding',
+        'xp',
+        'coins',
+        'stars',
+        'visitedCountries',
+        'completedChapters',
+        'completedCountryAdventures',
+        'masteredQuizCountries',
+        'masteredMiniGames',
+        'guessedFlags',
+        'foundCountries',
+        'matchedLandmarksCount',
+        'completedTimelines',
+        'completedCultureChallenges',
+        'historyQuestionsAnswered',
+        'correctQuizAnswers',
+        'totalQuizQuestions',
+        'unlockedAchievements',
+        'lastCountryId',
+        'totalLearningSeconds',
+        'dailySeconds',
+        'dailyMissions',
+        'settings',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      isValidId(data.ownerId) &&
+      data.ownerId == request.auth.uid &&
+      data.ownerId == userId &&
+      data.playerName is string && data.playerName.size() >= 1 && data.playerName.size() <= 30 &&
+      data.avatarId in ['raka', 'nadia', 'bima', 'sari'] &&
+      data.hasCompletedOnboarding is bool &&
+      data.xp is int && data.xp >= 0 && data.xp <= 1000000 &&
+      data.coins is int && data.coins >= 0 && data.coins <= 1000000 &&
+      data.stars is int && data.stars >= 0 && data.stars <= 1000000 &&
+      isValidStringList(data.visitedCountries, 60) &&
+      isValidStringList(data.completedChapters, 200) &&
+      isValidStringList(data.completedCountryAdventures, 60) &&
+      isValidStringList(data.masteredQuizCountries, 60) &&
+      isValidStringList(data.masteredMiniGames, 300) &&
+      isValidStringList(data.guessedFlags, 60) &&
+      isValidStringList(data.foundCountries, 60) &&
+      data.matchedLandmarksCount is int && data.matchedLandmarksCount >= 0 && data.matchedLandmarksCount <= 100000 &&
+      data.completedTimelines is int && data.completedTimelines >= 0 && data.completedTimelines <= 100000 &&
+      data.completedCultureChallenges is int && data.completedCultureChallenges >= 0 && data.completedCultureChallenges <= 100000 &&
+      data.historyQuestionsAnswered is int && data.historyQuestionsAnswered >= 0 && data.historyQuestionsAnswered <= 100000 &&
+      data.correctQuizAnswers is int && data.correctQuizAnswers >= 0 && data.correctQuizAnswers <= 100000 &&
+      data.totalQuizQuestions is int && data.totalQuizQuestions >= 0 && data.totalQuizQuestions <= 100000 &&
+      isValidStringList(data.unlockedAchievements, 30) &&
+      data.lastCountryId is string && data.lastCountryId.size() >= 1 && data.lastCountryId.size() <= 32 &&
+      data.totalLearningSeconds is int && data.totalLearningSeconds >= 0 && data.totalLearningSeconds <= 100000000 &&
+      data.dailySeconds is map && data.dailySeconds.size() <= 366 &&
+      isValidDailyMissions(data.dailyMissions) &&
+      isValidSettings(data.settings) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidLeaderboardEntry(data, userId) {
+      return data.keys().hasAll([
+        'ownerId',
+        'playerName',
+        'avatarId',
+        'xp',
+        'level',
+        'stars',
+        'visitedCount',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'ownerId',
+        'playerName',
+        'avatarId',
+        'xp',
+        'level',
+        'stars',
+        'visitedCount',
+        'updatedAt'
+      ]) &&
+      isValidId(data.ownerId) &&
+      data.ownerId == request.auth.uid &&
+      data.ownerId == userId &&
+      data.playerName is string && data.playerName.size() >= 1 && data.playerName.size() <= 30 &&
+      data.avatarId in ['raka', 'nadia', 'bima', 'sari'] &&
+      data.xp is int && data.xp >= 0 && data.xp <= 1000000 &&
+      data.level is int && data.level >= 1 && data.level <= 20 &&
+      data.stars is int && data.stars >= 0 && data.stars <= 1000000 &&
+      data.visitedCount is int && data.visitedCount >= 0 && data.visitedCount <= 60 &&
+      data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidExplorerProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidExplorerProfile(incoming(), userId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'playerName',
+          'avatarId',
+          'hasCompletedOnboarding',
+          'xp',
+          'coins',
+          'stars',
+          'visitedCountries',
+          'completedChapters',
+          'completedCountryAdventures',
+          'masteredQuizCountries',
+          'masteredMiniGames',
+          'guessedFlags',
+          'foundCountries',
+          'matchedLandmarksCount',
+          'completedTimelines',
+          'completedCultureChallenges',
+          'historyQuestionsAnswered',
+          'correctQuizAnswers',
+          'totalQuizQuestions',
+          'unlockedAchievements',
+          'lastCountryId',
+          'totalLearningSeconds',
+          'dailySeconds',
+          'dailyMissions',
+          'settings',
+          'updatedAt'
+        ]);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+    }
+
+    match /leaderboard/{userId} {
+      allow get: if isValidId(userId) && isVerifiedUser();
+      allow list: if isVerifiedUser() &&
+        existing().xp >= 0;
+
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidLeaderboardEntry(incoming(), userId) &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidLeaderboardEntry(incoming(), userId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'playerName',
+          'avatarId',
+          'xp',
+          'level',
+          'stars',
+          'visitedCount',
+          'updatedAt'
+        ]);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+    }
+  }
+}

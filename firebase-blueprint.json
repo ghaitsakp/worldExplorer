@@ -1,0 +1,229 @@
+{
+  "entities": {
+    "ExplorerProfile": {
+      "title": "ExplorerProfile",
+      "description": "Child explorer profile, learning progress, achievements, and accessibility settings synced for an authenticated Google account.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the account owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerName": {
+          "type": "string",
+          "description": "Display nickname chosen by the explorer.",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "avatarId": {
+          "type": "string",
+          "description": "Selected explorer character avatar ID.",
+          "enum": ["raka", "nadia", "bima", "sari"]
+        },
+        "hasCompletedOnboarding": {
+          "type": "boolean",
+          "description": "Whether the player completed onboarding and avatar setup."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Total experience points earned."
+        },
+        "coins": {
+          "type": "integer",
+          "description": "Virtual gold coins balance."
+        },
+        "stars": {
+          "type": "integer",
+          "description": "Total stars earned."
+        },
+        "visitedCountries": {
+          "type": "array",
+          "description": "List of visited country IDs (up to 50 countries)."
+        },
+        "completedChapters": {
+          "type": "array",
+          "description": "List of completed history chapter keys."
+        },
+        "completedCountryAdventures": {
+          "type": "array",
+          "description": "List of country IDs where all history chapters are completed."
+        },
+        "masteredQuizCountries": {
+          "type": "array",
+          "description": "Country quizzes mastered by the player."
+        },
+        "masteredMiniGames": {
+          "type": "array",
+          "description": "Mini-game activity keys mastered to prevent reward farming."
+        },
+        "guessedFlags": {
+          "type": "array",
+          "description": "Country IDs whose flags were correctly identified."
+        },
+        "foundCountries": {
+          "type": "array",
+          "description": "Country IDs found in the Find the Country game."
+        },
+        "matchedLandmarksCount": {
+          "type": "integer",
+          "description": "Total landmarks matched."
+        },
+        "completedTimelines": {
+          "type": "integer",
+          "description": "Total timeline challenges completed."
+        },
+        "completedCultureChallenges": {
+          "type": "integer",
+          "description": "Total culture challenges completed."
+        },
+        "historyQuestionsAnswered": {
+          "type": "integer",
+          "description": "Total history questions answered correctly."
+        },
+        "correctQuizAnswers": {
+          "type": "integer",
+          "description": "Total correct quiz answers."
+        },
+        "totalQuizQuestions": {
+          "type": "integer",
+          "description": "Total quiz questions attempted."
+        },
+        "unlockedAchievements": {
+          "type": "array",
+          "description": "Unlocked achievement badge IDs."
+        },
+        "lastCountryId": {
+          "type": "string",
+          "description": "ID of the last explored country.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "totalLearningSeconds": {
+          "type": "integer",
+          "description": "Cumulative learning seconds."
+        },
+        "dailySeconds": {
+          "type": "object",
+          "description": "Map of YYYY-MM-DD to learning seconds."
+        },
+        "dailyMissions": {
+          "type": "object",
+          "description": "Current day mission progress and claimed rewards."
+        },
+        "settings": {
+          "type": "object",
+          "description": "Audio, music, and accessibility settings."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "playerName",
+        "avatarId",
+        "hasCompletedOnboarding",
+        "xp",
+        "coins",
+        "stars",
+        "visitedCountries",
+        "completedChapters",
+        "completedCountryAdventures",
+        "masteredQuizCountries",
+        "masteredMiniGames",
+        "guessedFlags",
+        "foundCountries",
+        "matchedLandmarksCount",
+        "completedTimelines",
+        "completedCultureChallenges",
+        "historyQuestionsAnswered",
+        "correctQuizAnswers",
+        "totalQuizQuestions",
+        "unlockedAchievements",
+        "lastCountryId",
+        "totalLearningSeconds",
+        "dailySeconds",
+        "dailyMissions",
+        "settings",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII explorer ranking entry displayed on the global player leaderboard.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerName": {
+          "type": "string",
+          "description": "Child-friendly explorer nickname (no PII).",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "avatarId": {
+          "type": "string",
+          "description": "Selected explorer character avatar ID.",
+          "enum": ["raka", "nadia", "bima", "sari"]
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Total XP for leaderboard sorting."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Explorer level derived from XP."
+        },
+        "stars": {
+          "type": "integer",
+          "description": "Total stars earned."
+        },
+        "visitedCount": {
+          "type": "integer",
+          "description": "Count of unique countries visited."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last ranking update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "playerName",
+        "avatarId",
+        "xp",
+        "level",
+        "stars",
+        "visitedCount",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/ExplorerProfile" },
+      "description": "Private explorer profile and learning progress document owned strictly by the authenticated user."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Non-PII explorer leaderboard record readable by verified signed-in players and writable strictly by the owner."
+    }
+  }
+}

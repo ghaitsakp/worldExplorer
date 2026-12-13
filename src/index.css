@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fredoka', system-ui, -apple-system, sans-serif;
+    --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #F4F9FF;
+    color: #1E293B;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile 3D cartoon game button depth */
+.game-btn-3d {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.game-btn-3d:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+/* Gentle continuous keyframe animations (disabled when .reduce-motion is active) */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes cloudDrift {
+  0% { transform: translateX(-10px); }
+  50% { transform: translateX(14px); }
+  100% { transform: translateX(-10px); }
+}
+
+@keyframes globeSpin {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes planeOrbit {
+  0% { transform: translate(-12px, 4px) rotate(-6deg); }
+  50% { transform: translate(12px, -6px) rotate(4deg); }
+  100% { transform: translate(-12px, 4px) rotate(-6deg); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+.animate-cloud-drift {
+  animation: cloudDrift 8s ease-in-out infinite;
+}
+
+.animate-globe-spin {
+  animation: globeSpin 18s linear infinite;
+}
+
+.animate-plane-orbit {
+  animation: planeOrbit 4.5s ease-in-out infinite;
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-cloud-drift,
+  .animate-globe-spin,
+  .animate-plane-orbit {
+    animation: none !important;
+  }
+}
+
+/* Text size accessibility option */
+.text-scale-large {
+  font-size: 112.5%;
+}

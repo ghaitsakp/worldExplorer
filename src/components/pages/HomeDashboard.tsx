@@ -1,0 +1,318 @@
+import React from 'react';
+import { motion } from 'motion/react';
+import {
+  ArrowRight,
+  Award,
+  BookMarked,
+  CheckCircle2,
+  Compass,
+  Gamepad2,
+  Sparkles,
+  Trophy,
+} from 'lucide-react';
+import { PageId, PlayerProgress } from '../../types/game';
+import { COUNTRIES, getCountryById } from '../../data/countries';
+import { ACHIEVEMENTS } from '../../data/achievements';
+import { ExplorerIdentityRow } from '../layout/AppShell';
+import { AnimatedGlobe } from '../visuals/AnimatedGlobe';
+import { CountryFlag } from '../visuals/CountryFlag';
+import { LandmarkIllustration } from '../visuals/LandmarkIllustration';
+import { RealPhoto } from '../visuals/RealPhoto';
+import { getLandmarkPhotoSpec } from '../../data/realPhotoQueries';
+
+import { User } from 'firebase/auth';
+
+interface HomeDashboardProps {
+  progress: PlayerProgress;
+  authUser: User | null;
+  authLoading: boolean;
+  onGoogleLogin: () => void;
+  onNavigate: (page: PageId) => void;
+  onOpenCountry: (countryId: string) => void;
+  onClaimDailyMission: (missionId: string, rewardCoins: number, rewardXp: number) => void;
+}
+
+export const HomeDashboard: React.FC<HomeDashboardProps> = ({
+  progress,
+  authUser,
+  authLoading,
+  onGoogleLogin,
+  onNavigate,
+  onOpenCountry,
+  onClaimDailyMission,
+}) => {
+  const continueCountry = getCountryById(progress.lastCountryId || 'indonesia');
+  // Pick a featured country the child hasn't finished yet, or Egypt/Japan spotlight
+  const featuredCountry =
+    COUNTRIES.find((c) => !progress.visitedCountries.includes(c.id)) || COUNTRIES[2];
+
+  const missions = [
+    {
+      id: 'visit-1',
+      title: 'Temukan 1 negara baru hari ini',
+      current: Math.min(1, progress.dailyMissions.countriesVisitedToday.length),
+      target: 1,
+      rewardCoins: 20,
+      rewardXp: 15,
+    },
+    {
+      id: 'history-5',
+      title: 'Jawab 5 pertanyaan sejarah atau kuis',
+      current: Math.min(5, progress.dailyMissions.historyQuestionsAnsweredToday),
+      target: 5,
+      rewardCoins: 30,
+      rewardXp: 25,
+    },
+    {
+      id: 'flags-3',
+      title: 'Kenali 3 bendera negara',
+      current: Math.min(3, progress.dailyMissions.flagsGuessedToday.length),
+      target: 3,
+      rewardCoins: 25,
+      rewardXp: 20,
+    },
+  ];
+
+  const unlockedCount = progress.unlockedAchievements.length;
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+      {/* Top Explorer Identity & XP Bar */}
+      <ExplorerIdentityRow
+        progress={progress}
+        authUser={authUser}
+        authLoading={authLoading}
+        onGoogleLogin={onGoogleLogin}
+      />
+
+      {/* Main Hero Adventure Stage */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <motion.section
+          initial={progress.settings.reduceMotion ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="lg:col-span-7 bg-gradient-to-br from-[#55B9F5] via-[#4CAEEB] to-[#3B96DE] rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6 relative overflow-hidden"
+        >
+          <div className="relative z-10 max-w-sm text-center sm:text-left">
+            <p className="text-xs font-extrabold tracking-wide text-sky-100 uppercase">
+              Pusat Eksplorasi Dunia
+            </p>
+            <h1
+              className="font-display font-bold text-3xl sm:text-4xl mt-1 leading-tight"
+              style={{ textWrap: 'balance' }}
+            >
+              Siap Menjelajahi Negara Baru?
+            </h1>
+            <p className="mt-2.5 text-sky-50 text-sm sm:text-base leading-relaxed">
+              Terbang melintasi 7 benua, baca cerita peradaban kuno, dan kumpulkan semua kartu koleksimu!
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center sm:justify-start gap-3">
+              <button
+                onClick={() => onNavigate('world-map')}
+                className="game-btn-3d cursor-pointer px-6 py-3.5 rounded-2xl bg-[#FF9D50] hover:bg-[#f28a38] text-white font-display font-bold text-lg shadow-[0_5px_0_#C25E14] flex items-center gap-2 whitespace-nowrap"
+              >
+                <Compass className="w-5 h-5" />
+                JELAJAHI DUNIA
+              </button>
+              <button
+                onClick={() => onNavigate('minigames')}
+                className="game-btn-3d cursor-pointer px-5 py-3.5 rounded-2xl bg-white hover:bg-sky-50 text-[#2589D8] font-display font-bold text-base shadow-[0_5px_0_#CBE4F9] flex items-center gap-2 whitespace-nowrap"
+              >
+                <Gamepad2 className="w-5 h-5" />
+                Mini Games
+              </button>
+            </div>
+          </div>
+
+          <div className="shrink-0">
+            <AnimatedGlobe size={210} reduceMotion={progress.settings.reduceMotion} showPlane />
+          </div>
+        </motion.section>
+
+        {/* Continue Adventure + Featured Country */}
+        <div className="lg:col-span-5 flex flex-col gap-5">
+          {/* Continue Adventure Card */}
+          <div className="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 flex-1 flex flex-col justify-between">
+            <div>
+              <p className="text-xs font-extrabold text-[#FF9D50]">Lanjutkan Petualangan</p>
+              <div className="mt-2.5 flex items-center gap-4">
+                <CountryFlag countryId={continueCountry.id} size="md" />
+                <div>
+                  <h3 className="font-display font-bold text-xl text-slate-800">
+                    {continueCountry.name}
+                  </h3>
+                  <p className="text-xs font-bold text-slate-500">
+                    {continueCountry.capital} · {continueCountry.continent}
+                  </p>
+                </div>
+              </div>
+              <p className="mt-3 text-sm text-slate-600 line-clamp-2">
+                {continueCountry.cultureSummary}
+              </p>
+            </div>
+            <button
+              onClick={() => onOpenCountry(continueCountry.id)}
+              className="mt-4 w-full game-btn-3d cursor-pointer py-3 px-4 rounded-2xl bg-[#65D69A] hover:bg-[#4dc988] text-white font-display font-bold text-base shadow-[0_4px_0_#2EA065] flex items-center justify-center gap-2 whitespace-nowrap"
+            >
+              Lanjut Jelajahi {continueCountry.name}
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Featured Country Spotlight */}
+          <div className="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 flex items-center gap-4">
+            <div className="w-28 shrink-0">
+              <RealPhoto
+                spec={getLandmarkPhotoSpec(featuredCountry.landmarks[0], featuredCountry.name)}
+                alt={featuredCountry.landmarks[0].name}
+                className="w-full h-22 border border-slate-100"
+                fallback={
+                  <LandmarkIllustration
+                    visualType={featuredCountry.landmarks[0].visualType}
+                    className="w-full h-22"
+                  />
+                }
+              />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-extrabold text-[#9A83F5]">Negara Pilihan</p>
+              <h3 className="font-display font-bold text-lg text-slate-800 truncate">
+                {featuredCountry.name}
+              </h3>
+              <p className="text-xs text-slate-500 truncate">
+                {featuredCountry.landmarks[0].name}
+              </p>
+              <button
+                onClick={() => onOpenCountry(featuredCountry.id)}
+                className="mt-2 text-xs font-extrabold text-[#2589D8] hover:underline cursor-pointer inline-flex items-center gap-1"
+              >
+                Kunjungi Negara <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom 3 Sections: Daily Missions, My Achievements, My Collection */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Daily Missions */}
+        <section className="md:col-span-2 bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="font-display font-bold text-xl text-slate-800">Misi Harian</h3>
+              <p className="text-xs text-slate-500">
+                Selesaikan misi hari ini untuk meraih koin dan XP ekstra!
+              </p>
+            </div>
+            <Sparkles className="w-5 h-5 text-[#FFD65A]" />
+          </div>
+
+          <div className="space-y-3">
+            {missions.map((m) => {
+              const completed = m.current >= m.target;
+              const claimed = progress.dailyMissions.claimedMissions.includes(m.id);
+              const pct = Math.round((m.current / m.target) * 100);
+
+              return (
+                <div
+                  key={m.id}
+                  className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                >
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-sm text-slate-800">{m.title}</span>
+                      <span className="text-xs font-extrabold text-slate-500 tabular-nums">
+                        {m.current}/{m.target}
+                      </span>
+                    </div>
+                    <div className="mt-2 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[#65D69A] transition-all duration-300"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  {claimed ? (
+                    <span className="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-600 shrink-0">
+                      <CheckCircle2 className="w-4 h-4" />
+                      Diklaim
+                    </span>
+                  ) : completed ? (
+                    <button
+                      onClick={() => onClaimDailyMission(m.id, m.rewardCoins, m.rewardXp)}
+                      className="game-btn-3d cursor-pointer px-4 py-2 rounded-xl bg-[#FFD65A] hover:bg-[#f7c83e] text-slate-900 font-display font-bold text-xs shadow-[0_3px_0_#D99B16] whitespace-nowrap shrink-0"
+                    >
+                      Klaim +{m.rewardCoins} Koin
+                    </button>
+                  ) : (
+                    <span className="text-xs font-bold text-amber-600 tabular-nums shrink-0">
+                      +{m.rewardCoins} Koin · +{m.rewardXp} XP
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Achievements & Collection Quick Cards */}
+        <div className="flex flex-col gap-5">
+          <button
+            onClick={() => onNavigate('achievements')}
+            className="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 hover:border-[#9A83F5] transition-colors text-left cursor-pointer flex items-center justify-between gap-4"
+          >
+            <div>
+              <p className="text-xs font-extrabold text-[#9A83F5]">Pencapaianku</p>
+              <h3 className="font-display font-bold text-lg text-slate-800 mt-0.5">
+                Lencana Prestasi
+              </h3>
+              <p className="text-xs text-slate-500 mt-1 tabular-nums">
+                {unlockedCount} dari {ACHIEVEMENTS.length} lencana terbuka
+              </p>
+            </div>
+            <div className="w-12 h-12 rounded-2xl bg-purple-100 text-[#9A83F5] flex items-center justify-center shrink-0">
+              <Award className="w-6 h-6" />
+            </div>
+          </button>
+
+          <button
+            onClick={() => onNavigate('collection')}
+            className="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 hover:border-[#55B9F5] transition-colors text-left cursor-pointer flex items-center justify-between gap-4"
+          >
+            <div>
+              <p className="text-xs font-extrabold text-[#2589D8]">Koleksiku</p>
+              <h3 className="font-display font-bold text-lg text-slate-800 mt-0.5">
+                Galeri Penjelajah
+              </h3>
+              <p className="text-xs text-slate-500 mt-1 tabular-nums">
+                {progress.visitedCountries.length} bendera & {progress.visitedCountries.length * 3} kartu terbuka
+              </p>
+            </div>
+            <div className="w-12 h-12 rounded-2xl bg-sky-100 text-[#2589D8] flex items-center justify-center shrink-0">
+              <BookMarked className="w-6 h-6" />
+            </div>
+          </button>
+
+          <button
+            onClick={() => onNavigate('leaderboard')}
+            className="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 hover:border-[#FFD65A] transition-colors text-left cursor-pointer flex items-center justify-between gap-4"
+          >
+            <div>
+              <p className="text-xs font-extrabold text-[#FF9D50]">Kompetisi Seru</p>
+              <h3 className="font-display font-bold text-lg text-slate-800 mt-0.5">
+                Papan Peringkat
+              </h3>
+              <p className="text-xs text-slate-500 mt-1">
+                Lihat peringkat penjelajah & XP teratas!
+              </p>
+            </div>
+            <div className="w-12 h-12 rounded-2xl bg-amber-100 text-[#FF9D50] flex items-center justify-center shrink-0">
+              <Trophy className="w-6 h-6" />
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};

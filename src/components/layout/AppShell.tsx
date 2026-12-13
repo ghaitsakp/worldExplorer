@@ -20,6 +20,7 @@ import { PageId, PlayerProgress } from '../../types/game';
 import { COUNTRIES } from '../../data/countries';
 import { getLevelInfo } from '../../data/achievements';
 import { ExplorerCharacter } from '../visuals/ExplorerCharacter';
+import { PWAInstallButton } from '../pwa/PWAInstallControls';
 
 interface AppShellProps {
   currentPage: PageId;
@@ -124,6 +125,8 @@ export const AppShell: React.FC<AppShellProps> = ({
           >
             <Settings className="w-5 h-5" />
           </button>
+
+          <PWAInstallButton variant="header" />
 
           <button
             onClick={() => onNavigate('parent')}

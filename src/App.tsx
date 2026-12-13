@@ -43,6 +43,7 @@ import { CollectionPage } from './components/pages/CollectionPage';
 import { LeaderboardPage } from './components/pages/LeaderboardPage';
 import { ParentDashboardPage } from './components/pages/ParentDashboardPage';
 import { SettingsPage } from './components/pages/SettingsPage';
+import { OfflineIndicator } from './components/pwa/PWAInstallControls';
 
 function evaluateAchievements(next: PlayerProgress): {
   updated: PlayerProgress;
@@ -774,6 +775,7 @@ export default function App() {
   return (
     <div className={rootClasses}>
       {renderPage()}
+      <OfflineIndicator />
 
       {/* Level Up Celebration Modal */}
       {levelUpBanner && (

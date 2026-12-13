@@ -13,6 +13,7 @@ import {
 import { User } from 'firebase/auth';
 import { PageId, PlayerProgress } from '../../types/game';
 import { ExplorerCharacter } from '../visuals/ExplorerCharacter';
+import { PWAInstallButton } from '../pwa/PWAInstallControls';
 
 interface SettingsPageProps {
   progress: PlayerProgress;
@@ -101,6 +102,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           </p>
         )}
       </div>
+
+      {/* Install PWA Card */}
+      <PWAInstallButton variant="card" />
 
       {/* Explorer Profile Card */}
       <div className="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">

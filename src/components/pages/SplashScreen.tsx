@@ -4,6 +4,7 @@ import { Compass, LogIn, Music, Sparkles, VolumeX } from 'lucide-react';
 import { User } from 'firebase/auth';
 import { AnimatedGlobe } from '../visuals/AnimatedGlobe';
 import { ExplorerCharacter } from '../visuals/ExplorerCharacter';
+import { PWAInstallButton } from '../pwa/PWAInstallControls';
 import { AvatarId } from '../../types/game';
 
 interface SplashScreenProps {
@@ -35,6 +36,11 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
 }) => {
   return (
     <div className="min-h-screen relative overflow-hidden bg-gradient-to-b from-[#55B9F5] via-[#87D4FF] to-[#E6F7FF] flex flex-col items-center justify-center px-4 py-8">
+      {/* Top-left PWA Install Button */}
+      <div className="absolute top-4 left-4 z-20">
+        <PWAInstallButton variant="header" />
+      </div>
+
       {/* Top-right Music Toggle */}
       <button
         onClick={onToggleMusic}

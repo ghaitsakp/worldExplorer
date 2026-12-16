@@ -6,6 +6,7 @@ export type PageId =
   | 'world-map'
   | 'country'
   | 'history'
+  | 'ww2'
   | 'minigames'
   | 'quiz-results'
   | 'achievements'
@@ -213,7 +214,9 @@ export interface QuizSessionResult {
     | 'history-quiz'
     | 'match-landmark'
     | 'timeline'
-    | 'culture-explorer';
+    | 'culture-explorer'
+    | 'ww1-quiz'
+    | 'ww2-quiz';
   gameTitle: string;
   countryId?: string;
   score: number;

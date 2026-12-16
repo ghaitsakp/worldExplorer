@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import { CountryData, PlayerProgress } from '../../types/game';
 import { getCountryMusicTheme } from '../../data/countries';
+import { WW1_THEATER_COUNTRIES } from '../../data/ww1History';
+import { WW2_THEATER_COUNTRIES } from '../../data/ww2History';
 import { getMusicThemeLabel } from '../../utils/audio';
 import { CountryFlag } from '../visuals/CountryFlag';
 import { ExplorerCharacter } from '../visuals/ExplorerCharacter';
@@ -27,6 +29,7 @@ interface CountryExplorerPageProps {
   progress: PlayerProgress;
   onBackToMap: () => void;
   onStartHistory: (countryId: string) => void;
+  onOpenWW2?: (era?: 'ww1' | 'ww2') => void;
   onStartCountryQuiz: (countryId: string) => void;
 }
 
@@ -35,6 +38,7 @@ export const CountryExplorerPage: React.FC<CountryExplorerPageProps> = ({
   progress,
   onBackToMap,
   onStartHistory,
+  onOpenWW2,
   onStartCountryQuiz,
 }) => {
   const [activeTab, setActiveTab] = useState<'profile' | 'landmarks' | 'figures'>('profile');
@@ -44,6 +48,8 @@ export const CountryExplorerPage: React.FC<CountryExplorerPageProps> = ({
     progress.completedChapters.includes(`${country.id}:${ch.id}`)
   ).length;
   const adventureDone = progress.completedCountryAdventures.includes(country.id);
+  const ww1Connection = WW1_THEATER_COUNTRIES.find((item) => item.countryId === country.id);
+  const ww2Connection = WW2_THEATER_COUNTRIES.find((item) => item.countryId === country.id);
 
   const toggleFact = (idx: number) => {
     setRevealedFacts((prev) =>
@@ -121,6 +127,19 @@ export const CountryExplorerPage: React.FC<CountryExplorerPageProps> = ({
                 <Gamepad2 className="w-5 h-5" />
                 Kuis Sejarah {country.name}
               </button>
+
+              {(ww1Connection || ww2Connection) && onOpenWW2 && (
+                <button
+                  onClick={() => onOpenWW2(ww1Connection ? 'ww1' : 'ww2')}
+                  className="cursor-pointer px-4 py-3.5 rounded-2xl bg-white/95 hover:bg-white text-slate-800 border border-slate-200 font-display font-bold text-sm sm:text-base shadow-sm flex items-center gap-2 whitespace-nowrap"
+                >
+                  {ww1Connection && ww2Connection
+                    ? 'Sejarah PD I & II (1914–1945)'
+                    : ww1Connection
+                    ? `Sejarah PD I (${ww1Connection.eraNote})`
+                    : `Sejarah PD II (${ww2Connection?.eraNote})`}
+                </button>
+              )}
             </div>
           </div>
 

@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Award,
   BookMarked,
+  BookOpen,
   CheckCircle2,
   Compass,
   Gamepad2,
@@ -12,13 +13,15 @@ import {
 } from 'lucide-react';
 import { PageId, PlayerProgress } from '../../types/game';
 import { COUNTRIES, getCountryById } from '../../data/countries';
+import { WW1_CHAPTERS } from '../../data/ww1History';
+import { WW2_CHAPTERS } from '../../data/ww2History';
 import { ACHIEVEMENTS } from '../../data/achievements';
 import { ExplorerIdentityRow } from '../layout/AppShell';
 import { AnimatedGlobe } from '../visuals/AnimatedGlobe';
 import { CountryFlag } from '../visuals/CountryFlag';
 import { LandmarkIllustration } from '../visuals/LandmarkIllustration';
 import { RealPhoto } from '../visuals/RealPhoto';
-import { getLandmarkPhotoSpec } from '../../data/realPhotoQueries';
+import { getLandmarkPhotoSpec, getWW2ChapterPhotoSpec } from '../../data/realPhotoQueries';
 
 import { User } from 'firebase/auth';
 
@@ -192,6 +195,42 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Special Thematic Expedition: Sejarah Perang Dunia I & II (1914–1945) */}
+      <section className="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-5">
+        <div className="flex flex-col sm:flex-row items-center gap-4 flex-1">
+          <div className="w-full sm:w-36 shrink-0">
+            <RealPhoto
+              spec={getWW2ChapterPhotoSpec('ww1-ch-2')}
+              alt="Arsip Sejarah Perang Dunia I dan II"
+              className="w-full h-24 border border-slate-100"
+              fallback={<LandmarkIllustration visualType="clock" className="w-full h-24" />}
+            />
+          </div>
+          <div className="text-center sm:text-left">
+            <p className="text-xs font-extrabold text-[#9A83F5] tabular-nums">
+              Seri Sejarah Dunia · 1914–1945 ·{' '}
+              {WW1_CHAPTERS.filter((c) => progress.completedChapters.includes(`ww1:${c.id}`)).length +
+                WW2_CHAPTERS.filter((c) => progress.completedChapters.includes(`ww2:${c.id}`)).length}
+              /{WW1_CHAPTERS.length + WW2_CHAPTERS.length} Bab Selesai
+            </p>
+            <h2 className="font-display font-bold text-xl sm:text-2xl text-slate-800 mt-0.5">
+              Sejarah Perang Dunia I &amp; II &amp; Perdamaian
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
+              Jelajahi Gencatan Natal 1914, mobil sinar-X Marie Curie, merpati pos Cher Ami, kode Enigma, Anne Frank, Proklamasi 1945, hingga berdirinya PBB!
+            </p>
+          </div>
+        </div>
+
+        <button
+          onClick={() => onNavigate('ww2')}
+          className="game-btn-3d cursor-pointer px-6 py-3.5 rounded-2xl bg-[#9A83F5] hover:bg-[#866ce8] text-white font-display font-bold text-sm sm:text-base shadow-[0_4px_0_#6C52D3] flex items-center gap-2 whitespace-nowrap shrink-0"
+        >
+          <BookOpen className="w-4 h-4" />
+          Jelajahi PD I &amp; II
+        </button>
+      </section>
 
       {/* Bottom 3 Sections: Daily Missions, My Achievements, My Collection */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

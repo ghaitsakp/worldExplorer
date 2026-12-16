@@ -34,6 +34,7 @@ interface MiniGamesPageProps {
   initialGame?: ActiveMiniGameType;
   initialCountryId?: string;
   onSound: (type: 'correct' | 'wrong' | 'click') => void;
+  onOpenWW2?: () => void;
   onFinishMiniGame: (
     gameType: QuizSessionResult['gameType'],
     gameTitle: string,
@@ -101,6 +102,7 @@ export const MiniGamesPage: React.FC<MiniGamesPageProps> = ({
   initialGame = null,
   initialCountryId,
   onSound,
+  onOpenWW2,
   onFinishMiniGame,
 }) => {
   const [activeGame, setActiveGame] = useState<ActiveMiniGameType>(initialGame);
@@ -263,6 +265,29 @@ export const MiniGamesPage: React.FC<MiniGamesPageProps> = ({
           );
         })}
       </div>
+
+      {onOpenWW2 && (
+        <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-extrabold text-[#9A83F5]">Topik Sejarah Khusus · 1914–1945</p>
+            <h2 className="font-display font-bold text-xl text-slate-800 mt-0.5">
+              Petualangan &amp; Kuis Sejarah Perang Dunia I &amp; II
+            </h2>
+            <p className="text-sm text-slate-600 mt-1">
+              Pelajari 11 bab kisah PD I &amp; II (1914–1945), Marie Curie, Cher Ami, Enigma, Proklamasi 1945, dan uji skormu di dua kuis!
+            </p>
+          </div>
+          <button
+            onClick={() => {
+              onSound('click');
+              onOpenWW2();
+            }}
+            className="game-btn-3d cursor-pointer px-6 py-3.5 rounded-2xl bg-[#9A83F5] hover:bg-[#866ce8] text-white font-display font-bold text-sm sm:text-base shadow-[0_4px_0_#6C52D3] whitespace-nowrap shrink-0"
+          >
+            Buka Sejarah PD I &amp; II
+          </button>
+        </div>
+      )}
     </div>
   );
 };

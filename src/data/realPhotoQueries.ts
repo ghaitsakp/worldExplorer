@@ -406,6 +406,17 @@ const FIGURE_TITLE_OVERRIDES: Record<string, string> = {
   'Lynden Pindling': 'Lynden_Pindling',
   'Dame Doris Johnson': 'Doris_Sands_Johnson',
   'Shaunae Miller-Uibo': 'Shaunae_Miller-Uibo',
+  'Winston Churchill': 'Winston_Churchill',
+  'Alan Turing': 'Alan_Turing',
+  'Franklin D. Roosevelt': 'Franklin_D._Roosevelt',
+  'Anne Frank': 'Anne_Frank',
+  'Soekarno & Mohammad Hatta': 'Proclamation_of_Indonesian_Independence',
+  'Eleanor Roosevelt': 'Eleanor_Roosevelt',
+  'Woodrow Wilson': 'Woodrow_Wilson',
+  'David Lloyd George': 'David_Lloyd_George',
+  'Georges Clemenceau': 'Georges_Clemenceau',
+  'Wilfred Owen': 'Wilfred_Owen',
+  'Cher Ami': 'Cher_Ami',
 };
 
 export function getLandmarkPhotoSpec(landmark: LandmarkItem, countryName?: string): PhotoSpec {
@@ -538,7 +549,69 @@ const KEYWORD_PHOTO_RULES: Array<{ pattern: RegExp; spec: PhotoSpec }> = [
   { pattern: /gullfoss/i, spec: { wikiTitle: 'Gullfoss' } },
   { pattern: /blue hole/i, spec: { wikiTitle: 'Dean\'s_Blue_Hole' } },
   { pattern: /junkanoo/i, spec: { wikiTitle: 'Junkanoo' } },
+  { pattern: /dunkirk|perahu kecil/i, spec: { wikiTitle: 'Dunkirk_evacuation' } },
+  { pattern: /enigma|bletchley/i, spec: { wikiTitle: 'Enigma_machine' } },
+  { pattern: /radar|chain home/i, spec: { wikiTitle: 'Chain_Home' } },
+  { pattern: /spitfire/i, spec: { wikiTitle: 'Supermarine_Spitfire' } },
+  { pattern: /pearl harbor|uss arizona/i, spec: { wikiTitle: 'USS_Arizona_Memorial' } },
+  { pattern: /anne frank|buku harian/i, spec: { wikiTitle: 'Anne_Frank_House' } },
+  { pattern: /normandia|d-day/i, spec: { wikiTitle: 'Normandy_landings' } },
+  { pattern: /maeda|perumusan naskah/i, spec: { wikiTitle: 'Formulation_of_Proclamation_Text_Museum' } },
+  { pattern: /perserikatan bangsa|markas besar pbb|deklarasi ham/i, spec: { wikiTitle: 'United_Nations_headquarters' } },
+  { pattern: /sarajevo|jembatan latin/i, spec: { wikiTitle: 'Latin_Bridge' } },
+  { pattern: /gencatan senjata natal|christmas truce|sepak bola persahabatan/i, spec: { wikiTitle: 'Christmas_truce' } },
+  { pattern: /petites curies|sinar-x|rontgen/i, spec: { wikiTitle: 'Marie_Curie' } },
+  { pattern: /cher ami|merpati pos/i, spec: { wikiTitle: 'Cher_Ami' } },
+  { pattern: /biplane|bersayap ganda/i, spec: { wikiTitle: 'Sopwith_Camel' } },
+  { pattern: /bunga poppy|remembrance poppy/i, spec: { wikiTitle: 'Remembrance_poppy' } },
+  { pattern: /istana perdamaian|peace palace/i, spec: { wikiTitle: 'Peace_Palace' } },
+  { pattern: /liga bangsa-bangsa|palais des nations/i, spec: { wikiTitle: 'Palace_of_Nations' } },
+  { pattern: /11 november 1918|armistice/i, spec: { wikiTitle: 'Armistice_of_11_November_1918' } },
 ];
+
+export const WW2_CHAPTER_PHOTO_MAP: Record<string, PhotoSpec> = {
+  'ww1-ch-1': { wikiTitle: 'Latin_Bridge', searchQuery: 'Latin Bridge Sarajevo 1914' },
+  'ww1-ch-2': { wikiTitle: 'Christmas_truce', searchQuery: 'Christmas truce 1914' },
+  'ww1-ch-3': { wikiTitle: 'Marie_Curie', searchQuery: 'Marie Curie Petite Curie X-ray' },
+  'ww1-ch-4': { wikiTitle: 'Cher_Ami', searchQuery: 'Cher Ami homing pigeon WWI' },
+  'ww1-ch-5': { wikiTitle: 'Armistice_of_11_November_1918', searchQuery: 'Armistice 11 November 1918' },
+  'ww1-obj-sarajevo': { wikiTitle: 'Latin_Bridge' },
+  'ww1-obj-alliance': { wikiTitle: 'Peace_Palace' },
+  'ww1-obj-christmas': { wikiTitle: 'Christmas_truce' },
+  'ww1-obj-football': { wikiTitle: 'Christmas_truce' },
+  'ww1-obj-curie': { wikiTitle: 'Marie_Curie' },
+  'ww1-obj-xray': { wikiTitle: 'Marie_Curie', searchQuery: 'Petites Curies X-ray mobile' },
+  'ww1-obj-cherami': { wikiTitle: 'Cher_Ami' },
+  'ww1-obj-biplane': { wikiTitle: 'Sopwith_Camel' },
+  'ww1-obj-armistice': { wikiTitle: 'Armistice_of_11_November_1918' },
+  'ww1-obj-poppy': { wikiTitle: 'Remembrance_poppy' },
+  'ww2-ch-1': { wikiTitle: 'Dunkirk_evacuation', searchQuery: 'Dunkirk evacuation 1940' },
+  'ww2-ch-2': { wikiTitle: 'Bletchley_Park', searchQuery: 'Bletchley Park Enigma' },
+  'ww2-ch-3': { wikiTitle: 'USS_Arizona_Memorial', searchQuery: 'Pearl Harbor USS Arizona Memorial' },
+  'ww2-ch-4': { wikiTitle: 'Normandy_landings', searchQuery: 'Normandy landings D-Day 1944' },
+  'ww2-ch-5': { wikiTitle: 'Proclamation_of_Indonesian_Independence', searchQuery: 'Indonesian proclamation 1945' },
+  'ww2-ch-6': { wikiTitle: 'United_Nations_headquarters', searchQuery: 'United Nations headquarters New York' },
+  'ww2-obj-dunkirk': { wikiTitle: 'Dunkirk_evacuation' },
+  'ww2-obj-warsaw': { wikiTitle: 'Warsaw_Old_Town' },
+  'ww2-obj-enigma': { wikiTitle: 'Enigma_machine' },
+  'ww2-obj-radar': { wikiTitle: 'Chain_Home' },
+  'ww2-obj-pearl': { wikiTitle: 'USS_Arizona_Memorial' },
+  'ww2-obj-pacific': { wikiTitle: 'Pacific_Ocean', searchQuery: 'Pacific War map WWII' },
+  'ww2-obj-anne': { wikiTitle: 'Anne_Frank_House' },
+  'ww2-obj-dday': { wikiTitle: 'Normandy_landings' },
+  'ww2-obj-proklamasi': { wikiTitle: 'Proclamation_of_Indonesian_Independence' },
+  'ww2-obj-maeda': { wikiTitle: 'Formulation_of_Proclamation_Text_Museum' },
+  'ww2-obj-un-hq': { wikiTitle: 'United_Nations_headquarters' },
+  'ww2-obj-un-charter': { wikiTitle: 'Universal_Declaration_of_Human_Rights', searchQuery: 'Eleanor Roosevelt Universal Declaration of Human Rights' },
+};
+
+export function getWW2ChapterPhotoSpec(chapterId: string): PhotoSpec {
+  return (
+    WW2_CHAPTER_PHOTO_MAP[chapterId] || {
+      wikiTitle: chapterId.startsWith('ww1') ? 'World_War_I' : 'World_War_II',
+    }
+  );
+}
 
 /**
  * Menentukan foto asli paling relevan untuk setiap pertanyaan kuis, tantangan bab,

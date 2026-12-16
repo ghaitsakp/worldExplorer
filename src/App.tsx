@@ -13,6 +13,8 @@ import {
   QuizSessionResult,
 } from './types/game';
 import { COUNTRIES, getCountryById, getCountryMusicTheme } from './data/countries';
+import { WW1_CHAPTERS } from './data/ww1History';
+import { WW2_CHAPTERS } from './data/ww2History';
 import { getLevelInfo } from './data/achievements';
 import {
   getTodayKey,
@@ -36,6 +38,7 @@ import { HomeDashboard } from './components/pages/HomeDashboard';
 import { WorldMapPage } from './components/pages/WorldMapPage';
 import { CountryExplorerPage } from './components/pages/CountryExplorerPage';
 import { HistoryAdventurePage } from './components/pages/HistoryAdventurePage';
+import { WorldWarEra, WW2HistoryPage } from './components/pages/WW2HistoryPage';
 import { ActiveMiniGameType, MiniGamesPage } from './components/pages/MiniGamesPage';
 import { QuizResultsPage } from './components/pages/QuizResultsPage';
 import { AchievementsPage } from './components/pages/AchievementsPage';
@@ -86,6 +89,7 @@ export default function App() {
     countryId?: string;
     key: number;
   }>({ game: null, countryId: undefined, key: 0 });
+  const [worldWarEra, setWorldWarEra] = useState<WorldWarEra>('ww1');
   const [lastQuizResult, setLastQuizResult] = useState<QuizSessionResult | null>(null);
   const [levelUpBanner, setLevelUpBanner] = useState<{
     level: number;
@@ -353,7 +357,12 @@ export default function App() {
   const handleCompleteChapter = (countryId: string, chapterId: string) => {
     const key = `${countryId}:${chapterId}`;
     const alreadyCompleted = progress.completedChapters.includes(key);
-    const country = getCountryById(countryId);
+    const chaptersList =
+      countryId === 'ww1'
+        ? WW1_CHAPTERS
+        : countryId === 'ww2'
+        ? WW2_CHAPTERS
+        : getCountryById(countryId).chapters;
 
     if (alreadyCompleted) {
       playSound('correct', progress.settings.soundEffects);
@@ -361,11 +370,16 @@ export default function App() {
     }
 
     const updatedChapters = [...progress.completedChapters, key];
-    const allChaptersDone = country.chapters.every((ch) =>
+    const allChaptersDone = chaptersList.every((ch) =>
       updatedChapters.includes(`${countryId}:${ch.id}`)
     );
     const countryAlreadyDone = progress.completedCountryAdventures.includes(countryId);
-    const countryBonusXp = allChaptersDone && !countryAlreadyDone ? 50 : 0;
+    const countryBonusXp =
+      allChaptersDone && !countryAlreadyDone
+        ? countryId === 'ww2'
+          ? 60
+          : 50
+        : 0;
 
     playSound('correct', progress.settings.soundEffects);
 
@@ -679,6 +693,10 @@ export default function App() {
               setActiveCountryId(cId);
               navigate('history');
             }}
+            onOpenWW2={(era) => {
+              if (era) setWorldWarEra(era);
+              navigate('ww2');
+            }}
             onStartCountryQuiz={(cId) => {
               setMiniGameStart((prev) => ({
                 game: 'history-quiz',
@@ -707,6 +725,18 @@ export default function App() {
           />
         )}
 
+        {page === 'ww2' && (
+          <WW2HistoryPage
+            progress={progress}
+            initialEra={worldWarEra}
+            onBackHome={() => navigate('home')}
+            onVisitCountry={handleVisitCountry}
+            onCompleteWW2Chapter={(era, chapterId) => handleCompleteChapter(era, chapterId)}
+            onSound={(t) => playSound(t, progress.settings.soundEffects)}
+            onFinishWW2Quiz={handleFinishMiniGame}
+          />
+        )}
+
         {page === 'minigames' && (
           <MiniGamesPage
             key={miniGameStart.key}
@@ -715,6 +745,7 @@ export default function App() {
             initialCountryId={miniGameStart.countryId}
             onSound={(t) => playSound(t, progress.settings.soundEffects)}
             onFinishMiniGame={handleFinishMiniGame}
+            onOpenWW2={() => navigate('ww2')}
           />
         )}
 
@@ -723,8 +754,19 @@ export default function App() {
             result={lastQuizResult}
             progress={progress}
             onPlayAgain={() => {
+              const nextGame = lastQuizResult.gameType;
+              if (nextGame === 'ww1-quiz') {
+                setWorldWarEra('ww1');
+                navigate('ww2');
+                return;
+              }
+              if (nextGame === 'ww2-quiz') {
+                setWorldWarEra('ww2');
+                navigate('ww2');
+                return;
+              }
               setMiniGameStart((prev) => ({
-                game: lastQuizResult.gameType,
+                game: nextGame,
                 countryId: lastQuizResult.countryId,
                 key: prev.key + 1,
               }));

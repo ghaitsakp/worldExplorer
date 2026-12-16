@@ -2,6 +2,7 @@ import React from 'react';
 import {
   Award,
   BookMarked,
+  BookOpen,
   Cloud,
   Coins,
   Compass,
@@ -32,13 +33,20 @@ interface AppShellProps {
   children: React.ReactNode;
 }
 
-const NAV_ITEMS: { id: PageId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+const NAV_ITEMS: {
+  id: PageId;
+  label: string;
+  mobileLabel?: string;
+  hideOnMobileBar?: boolean;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
   { id: 'home', label: 'Beranda', icon: Home },
-  { id: 'world-map', label: 'Peta Dunia', icon: Compass },
-  { id: 'minigames', label: 'Mini Games', icon: Gamepad2 },
+  { id: 'world-map', label: 'Peta Dunia', mobileLabel: 'Peta', icon: Compass },
+  { id: 'ww2', label: 'Sejarah PD I & II', mobileLabel: 'PD I & II', icon: BookOpen },
+  { id: 'minigames', label: 'Mini Games', mobileLabel: 'Games', icon: Gamepad2 },
   { id: 'leaderboard', label: 'Peringkat', icon: Trophy },
   { id: 'collection', label: 'Koleksi', icon: BookMarked },
-  { id: 'achievements', label: 'Prestasi', icon: Award },
+  { id: 'achievements', label: 'Prestasi', hideOnMobileBar: true, icon: Award },
 ];
 
 export const AppShell: React.FC<AppShellProps> = ({
@@ -65,7 +73,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         </button>
 
         {/* Zone 2: Concise single-line nav links */}
-        <nav className="hidden md:flex items-center gap-6 text-sm font-bold text-slate-600">
+        <nav className="hidden md:flex items-center gap-4 lg:gap-5 text-sm font-bold text-slate-600">
           {NAV_ITEMS.map((item) => {
             const active =
               currentPage === item.id ||
@@ -158,8 +166,8 @@ export const AppShell: React.FC<AppShellProps> = ({
       <main className="flex-1 pb-20 md:pb-8">{children}</main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 px-2 py-1.5 flex items-center justify-around">
-        {NAV_ITEMS.map((item) => {
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 px-1.5 py-1.5 flex items-center justify-around">
+        {NAV_ITEMS.filter((item) => !item.hideOnMobileBar).map((item) => {
           const Icon = item.icon;
           const active =
             currentPage === item.id ||
@@ -168,12 +176,12 @@ export const AppShell: React.FC<AppShellProps> = ({
             <button
               key={item.id}
               onClick={() => onNavigate(item.id)}
-              className={`flex flex-col items-center justify-center px-2 py-1 rounded-xl text-[11px] font-bold cursor-pointer min-w-[56px] ${
+              className={`flex flex-col items-center justify-center px-2 py-1 rounded-xl text-[11px] font-bold cursor-pointer min-w-[52px] ${
                 active ? 'text-[#2589D8] bg-sky-50' : 'text-slate-500'
               }`}
             >
               <Icon className="w-5 h-5 mb-0.5" />
-              <span className="whitespace-nowrap">{item.label}</span>
+              <span className="whitespace-nowrap">{item.mobileLabel || item.label}</span>
             </button>
           );
         })}

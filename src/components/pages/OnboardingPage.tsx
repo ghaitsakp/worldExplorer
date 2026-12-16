@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, BookOpen, Gamepad2, Globe2 } from 'lucide-react';
 import { ExplorerCharacter } from '../visuals/ExplorerCharacter';
+import { COUNTRIES } from '../../data/countries';
 import { AvatarId } from '../../types/game';
 
 interface OnboardingPageProps {
@@ -14,7 +15,7 @@ const SLIDES = [
   {
     title: 'Selamat Datang, Penjelajah!',
     description:
-      'Di WORLD EXPLORER, kamu bisa terbang mengelilingi peta dunia interaktif dan mengunjungi 50 negara terkenal dari Asia hingga Amerika!',
+      `Di WORLD EXPLORER, kamu bisa terbang mengelilingi peta dunia interaktif dan mengunjungi ${COUNTRIES.length} negara dari berbagai benua hingga pulau-pulau kepulauan tersembunyi!`,
     icon: Globe2,
     color: '#55B9F5',
     mood: 'excited' as const,

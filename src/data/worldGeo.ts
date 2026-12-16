@@ -13,7 +13,7 @@ export type LandContinent = Exclude<ContinentName, 'Semua'>;
 
 /**
  * Koordinat geografis akurat [longitude, latitude] & kode ISO 3166-1 numerik (world-atlas)
- * untuk 50 negara yang dapat dijelajahi di World Explorer.
+ * untuk 62 negara yang dapat dijelajahi di World Explorer.
  */
 export const COUNTRY_GEO_META: Record<string, GeoCountryMeta> = {
   // Asia
@@ -32,6 +32,8 @@ export const COUNTRY_GEO_META: Record<string, GeoCountryMeta> = {
   uae: { isoId: '784', lonLat: [53.8478, 23.4241] },
   pakistan: { isoId: '586', lonLat: [69.3451, 30.3753] },
   nepal: { isoId: '524', lonLat: [84.124, 28.3949] },
+  maldives: { isoId: '462', lonLat: [73.5093, 4.1755] }, // Kepulauan atol: ditampilkan lewat pin koordinat presisi
+  bhutan: { isoId: '064', lonLat: [90.4336, 27.5142] },
 
   // Eropa
   uk: { isoId: '826', lonLat: [-2.2, 53.8] },
@@ -48,6 +50,7 @@ export const COUNTRY_GEO_META: Record<string, GeoCountryMeta> = {
   norway: { isoId: '578', lonLat: [8.5, 61.0] },
   poland: { isoId: '616', lonLat: [19.1451, 51.9194] },
   ireland: { isoId: '372', lonLat: [-8.2439, 53.4129] },
+  iceland: { isoId: '352', lonLat: [-19.0208, 64.9631] },
 
   // Afrika
   egypt: { isoId: '818', lonLat: [30.8025, 26.8206] },
@@ -58,6 +61,8 @@ export const COUNTRY_GEO_META: Record<string, GeoCountryMeta> = {
   ethiopia: { isoId: '231', lonLat: [40.4897, 9.145] },
   tanzania: { isoId: '834', lonLat: [34.8888, -6.369] },
   ghana: { isoId: '288', lonLat: [-1.0232, 7.9465] },
+  seychelles: { isoId: '690', lonLat: [55.4513, -4.6191] }, // Kepulauan granit: ditampilkan lewat pin koordinat presisi
+  madagascar: { isoId: '450', lonLat: [46.8691, -18.7669] },
 
   // Amerika Utara & Tengah
   usa: { isoId: '840', lonLat: [-98.5795, 39.8283] },
@@ -65,6 +70,7 @@ export const COUNTRY_GEO_META: Record<string, GeoCountryMeta> = {
   mexico: { isoId: '484', lonLat: [-102.5528, 23.6345] },
   cuba: { isoId: '192', lonLat: [-77.7812, 21.5218] },
   costa_rica: { isoId: '188', lonLat: [-83.7534, 9.7489] },
+  bahamas: { isoId: '044', lonLat: [-77.3963, 25.0343] },
 
   // Amerika Selatan
   brazil: { isoId: '076', lonLat: [-51.9253, -14.235] },
@@ -77,6 +83,12 @@ export const COUNTRY_GEO_META: Record<string, GeoCountryMeta> = {
   australia: { isoId: '036', lonLat: [133.7751, -25.2744] },
   new_zealand: { isoId: '554', lonLat: [172.8859, -41.5] },
   fiji: { isoId: '242', lonLat: [178.065, -17.7134] },
+  marshall_islands: { isoId: '584', lonLat: [171.1845, 7.1315] }, // Atol Pasifik: ditampilkan lewat pin koordinat presisi
+  nauru: { isoId: '520', lonLat: [166.9315, -0.5228] }, // Pulau karang tunggal: ditampilkan lewat pin koordinat presisi
+  palau: { isoId: '585', lonLat: [134.5825, 7.515] }, // Kepulauan Palau: ditampilkan lewat pin koordinat presisi
+  tuvalu: { isoId: '798', lonLat: [179.194, -8.5211] }, // Kepulauan atol: ditampilkan lewat pin koordinat presisi
+  kiribati: { isoId: '296', lonLat: [172.979, 1.4518] }, // Kepulauan atol: ditampilkan lewat pin koordinat presisi
+  vanuatu: { isoId: '548', lonLat: [166.9592, -15.3767] },
 };
 
 export const ISO_TO_PLAYABLE_COUNTRY_ID: Record<string, string> = Object.fromEntries(
@@ -201,6 +213,10 @@ export const WORLD_FEATURES: ParsedWorldCountryFeature[] = countriesFeatureColle
   })
   .filter((f) => Boolean(f.pathD));
 
+export const ATLAS_ISO_SET = new Set(
+  WORLD_FEATURES.map((f) => f.isoId).filter(Boolean)
+);
+
 export const COUNTRY_BORDERS_PATH_D =
   worldGeoPath(
     mesh(typedTopology, typedTopology.objects.countries, (a, b) => a !== b)
@@ -230,7 +246,7 @@ export const CONTINENT_CAMERA_PRESETS: Record<ContinentName, ContinentCameraPres
   Afrika: { zoom: 1.9, focus: [548, 255] },
   'Amerika Utara': { zoom: 1.9, focus: [255, 145] },
   'Amerika Selatan': { zoom: 2.05, focus: [345, 325] },
-  'Australia & Oseania': { zoom: 2.25, focus: [855, 340] },
+  'Australia & Oseania': { zoom: 1.8, focus: [860, 315] },
   Antarktika: { zoom: 1.65, focus: [500, 455] },
 };
 

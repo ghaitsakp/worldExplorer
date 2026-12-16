@@ -5,6 +5,7 @@ import { User } from 'firebase/auth';
 import { AnimatedGlobe } from '../visuals/AnimatedGlobe';
 import { ExplorerCharacter } from '../visuals/ExplorerCharacter';
 import { PWAInstallButton } from '../pwa/PWAInstallControls';
+import { COUNTRIES } from '../../data/countries';
 import { AvatarId } from '../../types/game';
 
 interface SplashScreenProps {
@@ -118,7 +119,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
               speechBubble={
                 authUser
                   ? `Selamat datang kembali, ${authUser.displayName?.split(' ')[0] || 'Penjelajah'}!`
-                  : 'Halo teman! Ayo keliling 50 negara dan ungkap rahasia sejarah!'
+                  : `Halo teman! Ayo keliling ${COUNTRIES.length} negara dan ungkap rahasia sejarah!`
               }
             />
           </div>

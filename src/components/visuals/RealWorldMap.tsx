@@ -3,9 +3,11 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Compass, Plane, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
 import { ContinentName, CountryData } from '../../types/game';
 import {
+  ATLAS_ISO_SET,
   CONTINENT_CAMERA_PRESETS,
   CONTINENT_LABEL_ANCHORS,
   COUNTRY_BORDERS_PATH_D,
+  COUNTRY_GEO_META,
   MAP_VIEWBOX_HEIGHT,
   MAP_VIEWBOX_WIDTH,
   WORLD_FEATURES,
@@ -181,7 +183,7 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
 
   const showAllLabels =
     mode === 'explore' &&
-    (camera.zoom >= 1.75 || (selectedContinent !== 'Semua' && projectedMarkers.length <= 12));
+    (camera.zoom >= 1.75 || (selectedContinent !== 'Semua' && projectedMarkers.length <= 15));
 
   const targetProjected = travelTargetCountry
     ? projectCountryCoords(travelTargetCountry.id, travelTargetCountry.mapCoords)
@@ -480,6 +482,21 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
                       className="cursor-pointer"
                     >
                       <circle r="13" fill="transparent" />
+                      {(() => {
+                        const iso = COUNTRY_GEO_META[country.id]?.isoId;
+                        const isSmallIslandPin = Boolean(iso && !ATLAS_ISO_SET.has(iso));
+                        return isSmallIslandPin ? (
+                          <circle
+                            r="10.5"
+                            fill="#A7F3D0"
+                            fillOpacity="0.24"
+                            stroke="#FFFFFF"
+                            strokeOpacity="0.85"
+                            strokeWidth="1.2"
+                            strokeDasharray="2.5 2"
+                          />
+                        ) : null;
+                      })()}
                       {(isSelected || isQuizTarget) && (
                         <circle r="15" fill="#FFD65A" opacity="0.55" />
                       )}

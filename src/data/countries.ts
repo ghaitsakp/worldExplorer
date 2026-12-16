@@ -4,6 +4,7 @@ import { COUNTRIES_ASIA_NEW } from './countriesAsiaNew';
 import { COUNTRIES_EUROPE_NEW } from './countriesEuropeNew';
 import { COUNTRIES_AFRICA_NEW } from './countriesAfricaNew';
 import { COUNTRIES_AMERICAS_OCEANIA_NEW } from './countriesAmericasOceaniaNew';
+import { COUNTRIES_HIDDEN_GEMS } from './countriesHiddenGems';
 import { CountryData, MusicThemeId } from '../types/game';
 
 export const COUNTRIES: CountryData[] = [
@@ -13,6 +14,7 @@ export const COUNTRIES: CountryData[] = [
   ...COUNTRIES_EUROPE_NEW,
   ...COUNTRIES_AFRICA_NEW,
   ...COUNTRIES_AMERICAS_OCEANIA_NEW,
+  ...COUNTRIES_HIDDEN_GEMS,
 ];
 
 export function getCountryById(id: string): CountryData {

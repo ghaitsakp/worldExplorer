@@ -70,7 +70,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
             Papan Peringkat Penjelajah
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Kumpulkan XP dari petualangan sejarah 50 negara dan mini games untuk naik peringkat!
+            Kumpulkan XP dari petualangan sejarah {COUNTRIES.length} negara dan mini games untuk naik peringkat!
           </p>
         </div>
 

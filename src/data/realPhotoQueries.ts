@@ -2,7 +2,7 @@ import { ArtifactItem, CountryData, HistoricalFigure, InteractiveObject, Landmar
 import { PhotoSpec } from '../utils/wikiPhotos';
 
 /**
- * Pemetaan judul artikel Wikipedia berbahasa Inggris untuk semua 150 landmark
+ * Pemetaan judul artikel Wikipedia berbahasa Inggris untuk semua 186 landmark
  * agar setiap landmark menampilkan foto asli beresolusi tajam.
  */
 export const LANDMARK_PHOTO_MAP: Record<string, PhotoSpec> = {
@@ -206,10 +206,58 @@ export const LANDMARK_PHOTO_MAP: Record<string, PhotoSpec> = {
   'lm-fiji-1': { wikiTitle: 'Taveuni', searchQuery: 'Tavoro Waterfalls Fiji' },
   'lm-fiji-2': { wikiTitle: 'Navala', searchQuery: 'Navala village Fiji bure' },
   'lm-fiji-3': { wikiTitle: 'Fiji_Museum' },
+  // Marshall Islands
+  'lm-marshall_islands-1': { wikiTitle: 'Majuro', searchQuery: 'Majuro lagoon' },
+  'lm-marshall_islands-2': { wikiTitle: 'Alele_Museum_&_Public_Library', searchQuery: 'Alele Museum Majuro' },
+  'lm-marshall_islands-3': { wikiTitle: 'Arno_Atoll' },
+  // Nauru
+  'lm-nauru-1': { wikiTitle: 'Anibare_Bay' },
+  'lm-nauru-2': { wikiTitle: 'Buada_Lagoon' },
+  'lm-nauru-3': { wikiTitle: 'Command_Ridge' },
+  // Palau
+  'lm-palau-1': { wikiTitle: 'Rock_Islands_(Palau)' },
+  'lm-palau-2': { wikiTitle: 'Jellyfish_Lake' },
+  'lm-palau-3': { wikiTitle: 'Badrulchau' },
+  // Tuvalu
+  'lm-tuvalu-1': { wikiTitle: 'Funafuti_Conservation_Area', searchQuery: 'Funafuti atoll' },
+  'lm-tuvalu-2': { wikiTitle: 'Nanumea' },
+  'lm-tuvalu-3': { wikiTitle: 'Funafuti', searchQuery: 'Funafuti Tuvalu' },
+  // Kiribati
+  'lm-kiribati-1': { wikiTitle: 'Tarawa', searchQuery: 'Tarawa lagoon Kiribati' },
+  'lm-kiribati-2': { wikiTitle: 'Phoenix_Islands_Protected_Area' },
+  'lm-kiribati-3': { wikiTitle: 'Kiritimati' },
+  // Vanuatu
+  'lm-vanuatu-1': { wikiTitle: 'Mount_Yasur' },
+  'lm-vanuatu-2': { wikiTitle: 'Espiritu_Santo', searchQuery: 'Nanda Blue Hole Espiritu Santo' },
+  'lm-vanuatu-3': { wikiTitle: 'Chief_Roi_Mata\'s_Domain' },
+  // Maldives
+  'lm-maldives-1': { wikiTitle: 'Malé_Friday_Mosque', searchQuery: 'Hukuru Miskiy Male' },
+  'lm-maldives-2': { wikiTitle: 'Baa_Atoll' },
+  'lm-maldives-3': { wikiTitle: 'Malé' },
+  // Bhutan
+  'lm-bhutan-1': { wikiTitle: 'Paro_Taktsang' },
+  'lm-bhutan-2': { wikiTitle: 'Punakha_Dzong' },
+  'lm-bhutan-3': { wikiTitle: 'Buddha_Dordenma_statue' },
+  // Seychelles
+  'lm-seychelles-1': { wikiTitle: 'La_Digue', searchQuery: 'Anse Source d Argent' },
+  'lm-seychelles-2': { wikiTitle: 'Vallée_de_Mai' },
+  'lm-seychelles-3': { wikiTitle: 'Aldabra' },
+  // Madagascar
+  'lm-madagascar-1': { wikiTitle: 'Avenue_of_the_Baobabs' },
+  'lm-madagascar-2': { wikiTitle: 'Tsingy_de_Bemaraha_National_Park' },
+  'lm-madagascar-3': { wikiTitle: 'Rova_of_Antananarivo' },
+  // Iceland
+  'lm-iceland-1': { wikiTitle: 'Gullfoss' },
+  'lm-iceland-2': { wikiTitle: 'Geysir' },
+  'lm-iceland-3': { wikiTitle: 'Þingvellir' },
+  // Bahamas
+  'lm-bahamas-1': { wikiTitle: 'Dean\'s_Blue_Hole' },
+  'lm-bahamas-2': { wikiTitle: 'Exuma' },
+  'lm-bahamas-3': { wikiTitle: 'Fort_Fincastle,_Nassau' },
 };
 
 /**
- * Pemetaan artikel Wikipedia untuk 50 artefak kuno & budaya.
+ * Pemetaan artikel Wikipedia untuk 62 artefak kuno & budaya.
  */
 export const ARTIFACT_PHOTO_MAP: Record<string, PhotoSpec> = {
   'art-batik': { wikiTitle: 'Batik' },
@@ -262,6 +310,18 @@ export const ARTIFACT_PHOTO_MAP: Record<string, PhotoSpec> = {
   'art-australia': { wikiTitle: 'Boomerang' },
   'art-new_zealand': { wikiTitle: 'Koru' },
   'art-fiji': { wikiTitle: 'Tapa_cloth', searchQuery: 'Fiji masi tapa cloth' },
+  'art-marshall_islands': { wikiTitle: 'Marshall_Islands_stick_chart' },
+  'art-nauru': { wikiTitle: 'Nauru', searchQuery: 'Nauru traditional craft pandanus' },
+  'art-palau': { wikiTitle: 'Belauan_storyboards', searchQuery: 'Palau Bai storyboard' },
+  'art-tuvalu': { wikiTitle: 'Tuvalu', searchQuery: 'Tuvalu pandanus mat weaving' },
+  'art-kiribati': { wikiTitle: 'Kiribati', searchQuery: 'Kiribati coconut fiber armor' },
+  'art-vanuatu': { wikiTitle: 'Slit_drum', searchQuery: 'Vanuatu tamtam slit drum' },
+  'art-maldives': { wikiTitle: 'Thulhaadhoo', searchQuery: 'Maldives lacquerware' },
+  'art-bhutan': { wikiTitle: 'Cham_dance', searchQuery: 'Bhutan Cham mask' },
+  'art-seychelles': { wikiTitle: 'Lodoicea', searchQuery: 'Coco de Mer Seychelles' },
+  'art-madagascar': { wikiTitle: 'Valiha' },
+  'art-iceland': { wikiTitle: 'Icelandic_sagas', searchQuery: 'Icelandic saga manuscript' },
+  'art-bahamas': { wikiTitle: 'Junkanoo' },
 };
 
 const FIGURE_TITLE_OVERRIDES: Record<string, string> = {
@@ -319,6 +379,33 @@ const FIGURE_TITLE_OVERRIDES: Record<string, string> = {
   'José Rizal': 'José_Rizal',
   'Ho Chi Minh': 'Ho_Chi_Minh',
   'Lee Kuan Yew': 'Lee_Kuan_Yew',
+  'Amata Kabua': 'Amata_Kabua',
+  'Kathy Jetn̄il-Kijiner': 'Kathy_Jetn̄il-Kijiner',
+  'Hammer DeRoburt': 'Hammer_DeRoburt',
+  'Marcus Stephen': 'Marcus_Stephen',
+  'Haruo Remeliik': 'Haruo_Remeliik',
+  'Kuniwo Nakamura': 'Kuniwo_Nakamura',
+  'Toaripi Lauti': 'Toaripi_Lauti',
+  'Simon Kofe': 'Simon_Kofe',
+  'Ieremia Tabai': 'Ieremia_Tabai',
+  'Anote Tong': 'Anote_Tong',
+  'Kepala Adat Roi Mata': 'Roi_Mata',
+  'Walter Lini': 'Walter_Lini',
+  'Grace Mera Molisa': 'Grace_Mera_Molisa',
+  'Muhammad Thakurufaanu': 'Muhammad_Thakurufaanu_Al_Auzam',
+  'Ibrahim Nasir': 'Ibrahim_Nasir',
+  'Zhabdrung Ngawang Namgyal': 'Ngawang_Namgyal',
+  'Jigme Singye Wangchuck': 'Jigme_Singye_Wangchuck',
+  'James Mancham': 'James_Mancham',
+  'Andrianampoinimerina': 'Andrianampoinimerina',
+  'Ratu Ranavalona I': 'Ranavalona_I',
+  'Philibert Tsiranana': 'Philibert_Tsiranana',
+  'Leif Erikson': 'Leif_Erikson',
+  'Snorri Sturluson': 'Snorri_Sturluson',
+  'Vigdís Finnbogadóttir': 'Vigdís_Finnbogadóttir',
+  'Lynden Pindling': 'Lynden_Pindling',
+  'Dame Doris Johnson': 'Doris_Sands_Johnson',
+  'Shaunae Miller-Uibo': 'Shaunae_Miller-Uibo',
 };
 
 export function getLandmarkPhotoSpec(landmark: LandmarkItem, countryName?: string): PhotoSpec {
@@ -427,6 +514,30 @@ const KEYWORD_PHOTO_RULES: Array<{ pattern: RegExp; spec: PhotoSpec }> = [
   { pattern: /aurora/i, spec: { wikiTitle: 'Aurora' } },
   { pattern: /fjord|geiranger/i, spec: { wikiTitle: 'Geirangerfjord' } },
   { pattern: /niagara/i, spec: { wikiTitle: 'Niagara_Falls' } },
+  { pattern: /stick chart|peta tongkat|rebbelib|mattang/i, spec: { wikiTitle: 'Marshall_Islands_stick_chart' } },
+  { pattern: /anibare/i, spec: { wikiTitle: 'Anibare_Bay' } },
+  { pattern: /buada/i, spec: { wikiTitle: 'Buada_Lagoon' } },
+  { pattern: /ubur-ubur|jellyfish/i, spec: { wikiTitle: 'Jellyfish_Lake' } },
+  { pattern: /rock islands/i, spec: { wikiTitle: 'Rock_Islands_(Palau)' } },
+  { pattern: /badrulchau/i, spec: { wikiTitle: 'Badrulchau' } },
+  { pattern: /yasur/i, spec: { wikiTitle: 'Mount_Yasur' } },
+  { pattern: /sand drawing|lukis pasir/i, spec: { wikiTitle: 'Vanuatu_sand_drawing' } },
+  { pattern: /tam-tam|gendang kayu/i, spec: { wikiTitle: 'Slit_drum' } },
+  { pattern: /dhoni/i, spec: { wikiTitle: 'Dhoni_(boat)' } },
+  { pattern: /hukuru miskiy/i, spec: { wikiTitle: 'Malé_Friday_Mosque' } },
+  { pattern: /taktsang/i, spec: { wikiTitle: 'Paro_Taktsang' } },
+  { pattern: /punakha|dzong/i, spec: { wikiTitle: 'Punakha_Dzong' } },
+  { pattern: /coco de mer/i, spec: { wikiTitle: 'Lodoicea' } },
+  { pattern: /aldabra|kura-kura raksasa/i, spec: { wikiTitle: 'Aldabra_giant_tortoise' } },
+  { pattern: /baobab/i, spec: { wikiTitle: 'Avenue_of_the_Baobabs' } },
+  { pattern: /lemur/i, spec: { wikiTitle: 'Ring-tailed_lemur' } },
+  { pattern: /valiha/i, spec: { wikiTitle: 'Valiha' } },
+  { pattern: /tsingy/i, spec: { wikiTitle: 'Tsingy_de_Bemaraha_National_Park' } },
+  { pattern: /geysir|strokkur/i, spec: { wikiTitle: 'Geysir' } },
+  { pattern: /þingvellir|thingvellir|alþingi/i, spec: { wikiTitle: 'Þingvellir' } },
+  { pattern: /gullfoss/i, spec: { wikiTitle: 'Gullfoss' } },
+  { pattern: /blue hole/i, spec: { wikiTitle: 'Dean\'s_Blue_Hole' } },
+  { pattern: /junkanoo/i, spec: { wikiTitle: 'Junkanoo' } },
 ];
 
 /**
@@ -552,6 +663,18 @@ const FOOD_TITLE_OVERRIDES: Record<string, string> = {
   australia: 'Lamington',
   new_zealand: 'Pavlova',
   fiji: 'Kokoda',
+  marshall_islands: 'Breadfruit',
+  nauru: 'Coconut_crab',
+  palau: 'Taro',
+  tuvalu: 'Cyrtosperma_merkusii',
+  kiribati: 'Tuna',
+  vanuatu: 'Laplap',
+  maldives: 'Mas_huni',
+  bhutan: 'Ema_datshi',
+  seychelles: 'Fish_curry',
+  madagascar: 'Romazava',
+  iceland: 'Skyr',
+  bahamas: 'Conch_salad',
 };
 
 export function getCulturePhotoSpec(country: CountryData, mode: 'food' | 'tradition'): PhotoSpec {

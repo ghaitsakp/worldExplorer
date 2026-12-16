@@ -562,6 +562,174 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
             <rect x="60" y="29" width="14" height="3" fill="#DC2626" />
           </>
         );
+
+      // ================= NEGARA KEPULAUAN & PERMATA TERSEMBUNYI =================
+      case 'marshall_islands':
+        return (
+          <>
+            <rect width="90" height="60" fill="#003893" />
+            <polygon points="0,60 90,8 90,22" fill="#DD7500" />
+            <polygon points="0,60 90,22 90,34" fill="#FFFFFF" />
+            <circle cx="22" cy="18" r="7.5" fill="#FFFFFF" />
+            <polygon
+              points="22,6 23.6,15 34,18 23.6,21 22,30 20.4,21 10,18 20.4,15"
+              fill="#FFFFFF"
+            />
+            <polygon
+              points="13.5,9.5 20.5,16 30.5,9.5 24,18 30.5,26.5 20.5,20 13.5,26.5 19,18"
+              fill="#FFFFFF"
+            />
+          </>
+        );
+      case 'nauru':
+        return (
+          <>
+            <rect width="90" height="60" fill="#002B7F" />
+            <rect x="0" y="27" width="90" height="6" fill="#FFC61E" />
+            <circle cx="22" cy="44" r="5" fill="#FFFFFF" />
+            <polygon
+              points="22,35 23.8,41.5 31,44 23.8,46.5 22,53 20.2,46.5 13,44 20.2,41.5"
+              fill="#FFFFFF"
+            />
+            <polygon
+              points="15.6,37.6 22,42 28.4,37.6 24.5,44 28.4,50.4 22,46 15.6,50.4 19.5,44"
+              fill="#FFFFFF"
+            />
+          </>
+        );
+      case 'palau':
+        return (
+          <>
+            <rect width="90" height="60" fill="#0099FF" />
+            <circle cx="38" cy="30" r="16" fill="#FFDE00" />
+          </>
+        );
+      case 'tuvalu':
+        return (
+          <>
+            <rect width="90" height="60" fill="#5B9BD5" />
+            <rect width="42" height="28" fill="#012169" />
+            <path d="M0,0 L42,28 M42,0 L0,28" stroke="#FFFFFF" strokeWidth="5" />
+            <path d="M0,0 L42,28 M42,0 L0,28" stroke="#DC2626" strokeWidth="2.5" />
+            <rect x="17" y="0" width="8" height="28" fill="#FFFFFF" />
+            <rect x="0" y="10" width="42" height="8" fill="#FFFFFF" />
+            <rect x="18.5" y="0" width="5" height="28" fill="#DC2626" />
+            <rect x="0" y="11.5" width="42" height="5" fill="#DC2626" />
+            {[
+              [48, 49],
+              [57, 45],
+              [57, 36],
+              [65, 49],
+              [67, 38],
+              [70, 26],
+              [78, 40],
+              [78, 22],
+              [84, 14],
+            ].map(([sx, sy], i) => (
+              <Star5 key={i} cx={sx} cy={sy} r={3.2} fill="#FFD65A" />
+            ))}
+          </>
+        );
+      case 'kiribati':
+        return (
+          <>
+            <rect width="90" height="34" y="0" fill="#CE1126" />
+            <circle cx="45" cy="33" r="11" fill="#FCD116" />
+            <path
+              d="M32,14 Q39,10 45,14 Q51,10 58,14 Q51,15 45,17 Q39,15 32,14 Z"
+              fill="#FCD116"
+            />
+            <rect width="90" height="26" y="34" fill="#FFFFFF" />
+            {[36, 44, 52].map((wy) => (
+              <path
+                key={wy}
+                d={`M0,${wy} Q11,${wy - 3} 22,${wy} T45,${wy} T67,${wy} T90,${wy}`}
+                fill="none"
+                stroke="#003F87"
+                strokeWidth="3.5"
+              />
+            ))}
+          </>
+        );
+      case 'vanuatu':
+        return (
+          <>
+            <rect width="90" height="30" y="0" fill="#D21034" />
+            <rect width="90" height="30" y="30" fill="#009543" />
+            <polygon points="0,0 42,30 0,60" fill="#111827" />
+            <path d="M0,0 L42,30 L0,60" fill="none" stroke="#111827" strokeWidth="10" />
+            <line x1="40" y1="30" x2="90" y2="30" stroke="#111827" strokeWidth="10" />
+            <path d="M0,0 L42,30 L0,60" fill="none" stroke="#FDCE12" strokeWidth="4.5" />
+            <line x1="40" y1="30" x2="90" y2="30" stroke="#FDCE12" strokeWidth="4.5" />
+            <circle cx="15" cy="30" r="7" fill="none" stroke="#FDCE12" strokeWidth="2.5" />
+            <path d="M12,33 L18,27 M18,33 L12,27" stroke="#FDCE12" strokeWidth="1.8" />
+          </>
+        );
+      case 'maldives':
+        return (
+          <>
+            <rect width="90" height="60" fill="#D21034" />
+            <rect x="14" y="12" width="62" height="36" fill="#007E3A" />
+            <circle cx="47" cy="30" r="10.5" fill="#FFFFFF" />
+            <circle cx="51" cy="30" r="9" fill="#007E3A" />
+          </>
+        );
+      case 'bhutan':
+        return (
+          <>
+            <polygon points="0,0 90,0 0,60" fill="#FFD520" />
+            <polygon points="90,0 90,60 0,60" fill="#FF4E12" />
+            <path
+              d="M27,42 Q34,27 45,30 Q54,32 62,19"
+              fill="none"
+              stroke="#FFFFFF"
+              strokeWidth="7.5"
+              strokeLinecap="round"
+            />
+            <circle cx="62" cy="18" r="4.5" fill="#FFFFFF" />
+            <circle cx="29" cy="40" r="3" fill="#FFFFFF" />
+            <circle cx="42" cy="35" r="2.2" fill="#F1F5F9" />
+            <circle cx="51" cy="28" r="2.2" fill="#F1F5F9" />
+          </>
+        );
+      case 'seychelles':
+        return (
+          <>
+            <rect width="90" height="60" fill="#007A3D" />
+            <polygon points="0,60 0,0 32,0" fill="#003D88" />
+            <polygon points="0,60 32,0 64,0" fill="#FCD856" />
+            <polygon points="0,60 64,0 90,0 90,22" fill="#D62828" />
+            <polygon points="0,60 90,22 90,42" fill="#FFFFFF" />
+          </>
+        );
+      case 'madagascar':
+        return (
+          <>
+            <rect width="30" height="60" x="0" fill="#FFFFFF" />
+            <rect width="60" height="30" x="30" y="0" fill="#FC3D32" />
+            <rect width="60" height="30" x="30" y="30" fill="#007E3A" />
+          </>
+        );
+      case 'iceland':
+        return (
+          <>
+            <rect width="90" height="60" fill="#02529C" />
+            <rect x="24" y="0" width="14" height="60" fill="#FFFFFF" />
+            <rect x="0" y="23" width="90" height="14" fill="#FFFFFF" />
+            <rect x="27" y="0" width="8" height="60" fill="#DC1E35" />
+            <rect x="0" y="26" width="90" height="8" fill="#DC1E35" />
+          </>
+        );
+      case 'bahamas':
+        return (
+          <>
+            <rect width="90" height="20" y="0" fill="#00778B" />
+            <rect width="90" height="20" y="20" fill="#FFC72C" />
+            <rect width="90" height="20" y="40" fill="#00778B" />
+            <polygon points="0,0 42,30 0,60" fill="#111827" />
+          </>
+        );
+
       default:
         return (
           <>

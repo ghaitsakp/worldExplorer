@@ -237,7 +237,7 @@ export const WorldMapPage: React.FC<WorldMapPageProps> = ({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Cari Brasil, Spanyol, Rusia..."
+                  placeholder="Cari Brasil, Nauru, Palau, Maladewa..."
                   className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#55B9F5]"
                 />
               </div>

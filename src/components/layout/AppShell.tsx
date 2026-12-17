@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Atom,
   Award,
   BookMarked,
   BookOpen,
@@ -41,11 +42,12 @@ const NAV_ITEMS: {
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
   { id: 'home', label: 'Beranda', icon: Home },
-  { id: 'world-map', label: 'Peta Dunia', mobileLabel: 'Peta', icon: Compass },
-  { id: 'ww2', label: 'Sejarah PD I & II', mobileLabel: 'PD I & II', icon: BookOpen },
+  { id: 'world-map', label: 'Peta Dunia', mobileLabel: 'Dunia', icon: Compass },
+  { id: 'ww2', label: 'Sejarah PD I & II', mobileLabel: 'Sejarah', icon: BookOpen },
+  { id: 'science', label: 'Sains', icon: Atom },
   { id: 'minigames', label: 'Mini Games', mobileLabel: 'Games', icon: Gamepad2 },
   { id: 'leaderboard', label: 'Peringkat', icon: Trophy },
-  { id: 'collection', label: 'Koleksi', icon: BookMarked },
+  { id: 'collection', label: 'Koleksi', hideOnMobileBar: true, icon: BookMarked },
   { id: 'achievements', label: 'Prestasi', hideOnMobileBar: true, icon: Award },
 ];
 

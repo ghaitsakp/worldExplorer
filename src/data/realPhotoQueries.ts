@@ -417,6 +417,9 @@ const FIGURE_TITLE_OVERRIDES: Record<string, string> = {
   'Georges Clemenceau': 'Georges_Clemenceau',
   'Wilfred Owen': 'Wilfred_Owen',
   'Cher Ami': 'Cher_Ami',
+  'Ada Lovelace': 'Ada_Lovelace',
+  'Nikola Tesla': 'Nikola_Tesla',
+  'Thomas Edison': 'Thomas_Edison',
 };
 
 export function getLandmarkPhotoSpec(landmark: LandmarkItem, countryName?: string): PhotoSpec {
@@ -611,6 +614,28 @@ export function getWW2ChapterPhotoSpec(chapterId: string): PhotoSpec {
       wikiTitle: chapterId.startsWith('ww1') ? 'World_War_I' : 'World_War_II',
     }
   );
+}
+
+export const SCIENCE_CHAPTER_PHOTO_MAP: Record<string, PhotoSpec> = {
+  'sci-ch-1': { wikiTitle: 'Solar_System', searchQuery: 'Solar System planets NASA' },
+  'sci-ch-2': { wikiTitle: 'Electromagnetic_spectrum', searchQuery: 'Nikola Tesla electricity' },
+  'sci-ch-3': { wikiTitle: 'Computer', searchQuery: 'Modern computer technology' },
+  'sci-ch-4': { wikiTitle: 'Great_Barrier_Reef', searchQuery: 'Coral reef ecosystem' },
+  'sci-ch-5': { wikiTitle: 'Solar_panel', searchQuery: 'Solar panel renewable energy' },
+  'sci-obj-galileo': { wikiTitle: 'Galileo_Galilei' },
+  'sci-obj-webb': { wikiTitle: 'James_Webb_Space_Telescope' },
+  'sci-obj-tesla': { wikiTitle: 'Nikola_Tesla' },
+  'sci-obj-spectrum': { wikiTitle: 'Electromagnetic_spectrum' },
+  'sci-obj-lovelace': { wikiTitle: 'Ada_Lovelace' },
+  'sci-obj-computer': { wikiTitle: 'Computer' },
+  'sci-obj-coral': { wikiTitle: 'Coral_reef' },
+  'sci-obj-geysir': { wikiTitle: 'Geysir' },
+  'sci-obj-solar': { wikiTitle: 'Solar_panel' },
+  'sci-obj-wind': { wikiTitle: 'Wind_turbine' },
+};
+
+export function getScienceChapterPhotoSpec(chapterId: string): PhotoSpec {
+  return SCIENCE_CHAPTER_PHOTO_MAP[chapterId] || { wikiTitle: 'Solar_System' };
 }
 
 /**

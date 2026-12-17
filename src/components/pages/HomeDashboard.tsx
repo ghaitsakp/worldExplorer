@@ -2,12 +2,14 @@ import React from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowRight,
+  Atom,
   Award,
   BookMarked,
   BookOpen,
   CheckCircle2,
   Compass,
   Gamepad2,
+  Globe2,
   Sparkles,
   Trophy,
 } from 'lucide-react';
@@ -15,13 +17,19 @@ import { PageId, PlayerProgress } from '../../types/game';
 import { COUNTRIES, getCountryById } from '../../data/countries';
 import { WW1_CHAPTERS } from '../../data/ww1History';
 import { WW2_CHAPTERS } from '../../data/ww2History';
+import { SCIENCE_CHAPTERS } from '../../data/scienceHistory';
 import { ACHIEVEMENTS } from '../../data/achievements';
 import { ExplorerIdentityRow } from '../layout/AppShell';
 import { AnimatedGlobe } from '../visuals/AnimatedGlobe';
 import { CountryFlag } from '../visuals/CountryFlag';
 import { LandmarkIllustration } from '../visuals/LandmarkIllustration';
 import { RealPhoto } from '../visuals/RealPhoto';
-import { getLandmarkPhotoSpec, getWW2ChapterPhotoSpec } from '../../data/realPhotoQueries';
+import {
+  getLandmarkPhotoSpec,
+  getScienceChapterPhotoSpec,
+  getWW2ChapterPhotoSpec,
+} from '../../data/realPhotoQueries';
+import { ActiveMiniGameType } from './MiniGamesPage';
 
 import { User } from 'firebase/auth';
 
@@ -31,6 +39,7 @@ interface HomeDashboardProps {
   authLoading: boolean;
   onGoogleLogin: () => void;
   onNavigate: (page: PageId) => void;
+  onStartMiniGame: (game: ActiveMiniGameType) => void;
   onOpenCountry: (countryId: string) => void;
   onClaimDailyMission: (missionId: string, rewardCoins: number, rewardXp: number) => void;
 }
@@ -41,6 +50,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   authLoading,
   onGoogleLogin,
   onNavigate,
+  onStartMiniGame,
   onOpenCountry,
   onClaimDailyMission,
 }) => {
@@ -48,6 +58,77 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   // Pick a featured country the child hasn't finished yet, or Egypt/Japan spotlight
   const featuredCountry =
     COUNTRIES.find((c) => !progress.visitedCountries.includes(c.id)) || COUNTRIES[2];
+
+  const wwCompletedCount =
+    WW1_CHAPTERS.filter((c) => progress.completedChapters.includes(`ww1:${c.id}`)).length +
+    WW2_CHAPTERS.filter((c) => progress.completedChapters.includes(`ww2:${c.id}`)).length;
+  const wwTotalCount = WW1_CHAPTERS.length + WW2_CHAPTERS.length;
+  const scienceCompletedCount = SCIENCE_CHAPTERS.filter((c) =>
+    progress.completedChapters.includes(`science:${c.id}`)
+  ).length;
+
+  const learningCategories = [
+    {
+      id: 'sejarah',
+      title: 'Sejarah',
+      subtitle: 'Peradaban, PD I & PD II',
+      stat: `${wwCompletedCount}/${wwTotalCount} Bab`,
+      icon: BookOpen,
+      accent: '#9A83F5',
+      bgTint: 'bg-purple-50 border-purple-200 hover:border-[#9A83F5]',
+      iconBg: 'bg-[#9A83F5] text-white',
+      textAccent: 'text-[#6C52D3]',
+      onClick: () => onNavigate('ww2'),
+    },
+    {
+      id: 'dunia',
+      title: 'Dunia',
+      subtitle: 'Peta 7 Benua & Geografi',
+      stat: `${progress.visitedCountries.length}/${COUNTRIES.length} Negara`,
+      icon: Globe2,
+      accent: '#55B9F5',
+      bgTint: 'bg-sky-50 border-sky-200 hover:border-[#55B9F5]',
+      iconBg: 'bg-[#55B9F5] text-white',
+      textAccent: 'text-[#2589D8]',
+      onClick: () => onNavigate('world-map'),
+    },
+    {
+      id: 'sains',
+      title: 'Sains',
+      subtitle: 'Antariksa, Energi & Bumi',
+      stat: `${scienceCompletedCount}/${SCIENCE_CHAPTERS.length} Bab`,
+      icon: Atom,
+      accent: '#65D69A',
+      bgTint: 'bg-emerald-50 border-emerald-200 hover:border-[#65D69A]',
+      iconBg: 'bg-[#65D69A] text-white',
+      textAccent: 'text-emerald-700',
+      onClick: () => onNavigate('science'),
+    },
+    {
+      id: 'budaya',
+      title: 'Budaya & Kuliner',
+      subtitle: 'Adat, Makanan & Landmark',
+      stat: `${progress.completedCultureChallenges} Selesai`,
+      icon: Sparkles,
+      accent: '#FF9D50',
+      bgTint: 'bg-orange-50 border-orange-200 hover:border-[#FF9D50]',
+      iconBg: 'bg-[#FF9D50] text-white',
+      textAccent: 'text-[#C25E14]',
+      onClick: () => onStartMiniGame('culture-explorer'),
+    },
+    {
+      id: 'games',
+      title: 'Kuis & Games',
+      subtitle: 'Tebak Bendera & Linimasa',
+      stat: '6 Permainan',
+      icon: Gamepad2,
+      accent: '#FFD65A',
+      bgTint: 'bg-amber-50 border-amber-200 hover:border-[#F59E0B]',
+      iconBg: 'bg-[#FFD65A] text-slate-900',
+      textAccent: 'text-amber-700',
+      onClick: () => onNavigate('minigames'),
+    },
+  ];
 
   const missions = [
     {
@@ -87,6 +168,59 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         authLoading={authLoading}
         onGoogleLogin={onGoogleLogin}
       />
+
+      {/* Menu Pemilihan Kategori Belajar */}
+      <section className="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p className="text-xs font-extrabold text-[#2589D8] uppercase tracking-wide">
+              Menu Belajar Interaktif
+            </p>
+            <h2 className="font-display font-bold text-xl sm:text-2xl text-slate-800">
+              Pilih Kategori Belajar Hari Ini
+            </h2>
+          </div>
+          <p className="text-xs font-bold text-slate-500">
+            Ketuk salah satu bidang untuk mulai bertualang!
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+          {learningCategories.map((cat) => {
+            const Icon = cat.icon;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={cat.onClick}
+                className={`group rounded-3xl p-4 border-2 text-left cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-md flex flex-col justify-between gap-3 ${cat.bgTint}`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <div
+                      className={`w-11 h-11 rounded-2xl flex items-center justify-center shadow-xs ${cat.iconBg}`}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className={`text-[11px] font-extrabold tabular-nums ${cat.textAccent}`}>
+                      {cat.stat}
+                    </span>
+                  </div>
+                  <h3 className="font-display font-bold text-lg text-slate-800 leading-tight">
+                    {cat.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-1 leading-snug">{cat.subtitle}</p>
+                </div>
+
+                <span className={`inline-flex items-center gap-1 text-xs font-extrabold ${cat.textAccent}`}>
+                  Mulai Belajar
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Main Hero Adventure Stage */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -196,41 +330,72 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
         </div>
       </div>
 
-      {/* Special Thematic Expedition: Sejarah Perang Dunia I & II (1914–1945) */}
-      <section className="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-5">
-        <div className="flex flex-col sm:flex-row items-center gap-4 flex-1">
-          <div className="w-full sm:w-36 shrink-0">
-            <RealPhoto
-              spec={getWW2ChapterPhotoSpec('ww1-ch-2')}
-              alt="Arsip Sejarah Perang Dunia I dan II"
-              className="w-full h-24 border border-slate-100"
-              fallback={<LandmarkIllustration visualType="clock" className="w-full h-24" />}
-            />
+      {/* Thematic Expeditions: Sejarah PD I & II + Sains & Penemuan */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section className="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col justify-between gap-4">
+          <div className="flex flex-col sm:flex-row items-center gap-4">
+            <div className="w-full sm:w-32 shrink-0">
+              <RealPhoto
+                spec={getWW2ChapterPhotoSpec('ww1-ch-2')}
+                alt="Arsip Sejarah Perang Dunia I dan II"
+                className="w-full h-24 border border-slate-100"
+                fallback={<LandmarkIllustration visualType="clock" className="w-full h-24" />}
+              />
+            </div>
+            <div className="text-center sm:text-left">
+              <p className="text-xs font-extrabold text-[#9A83F5] tabular-nums">
+                Kategori Sejarah · 1914–1945 · {wwCompletedCount}/{wwTotalCount} Bab Selesai
+              </p>
+              <h2 className="font-display font-bold text-xl text-slate-800 mt-0.5">
+                Sejarah Perang Dunia I &amp; II
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Kisah Gencatan Natal 1914, mobil sinar-X Marie Curie, Enigma, Anne Frank, Proklamasi 1945, hingga PBB.
+              </p>
+            </div>
           </div>
-          <div className="text-center sm:text-left">
-            <p className="text-xs font-extrabold text-[#9A83F5] tabular-nums">
-              Seri Sejarah Dunia · 1914–1945 ·{' '}
-              {WW1_CHAPTERS.filter((c) => progress.completedChapters.includes(`ww1:${c.id}`)).length +
-                WW2_CHAPTERS.filter((c) => progress.completedChapters.includes(`ww2:${c.id}`)).length}
-              /{WW1_CHAPTERS.length + WW2_CHAPTERS.length} Bab Selesai
-            </p>
-            <h2 className="font-display font-bold text-xl sm:text-2xl text-slate-800 mt-0.5">
-              Sejarah Perang Dunia I &amp; II &amp; Perdamaian
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
-              Jelajahi Gencatan Natal 1914, mobil sinar-X Marie Curie, merpati pos Cher Ami, kode Enigma, Anne Frank, Proklamasi 1945, hingga berdirinya PBB!
-            </p>
-          </div>
-        </div>
 
-        <button
-          onClick={() => onNavigate('ww2')}
-          className="game-btn-3d cursor-pointer px-6 py-3.5 rounded-2xl bg-[#9A83F5] hover:bg-[#866ce8] text-white font-display font-bold text-sm sm:text-base shadow-[0_4px_0_#6C52D3] flex items-center gap-2 whitespace-nowrap shrink-0"
-        >
-          <BookOpen className="w-4 h-4" />
-          Jelajahi PD I &amp; II
-        </button>
-      </section>
+          <button
+            onClick={() => onNavigate('ww2')}
+            className="w-full game-btn-3d cursor-pointer px-5 py-3 rounded-2xl bg-[#9A83F5] hover:bg-[#866ce8] text-white font-display font-bold text-sm sm:text-base shadow-[0_4px_0_#6C52D3] flex items-center justify-center gap-2 whitespace-nowrap"
+          >
+            <BookOpen className="w-4 h-4" />
+            Jelajahi Sejarah PD I &amp; II
+          </button>
+        </section>
+
+        <section className="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col justify-between gap-4">
+          <div className="flex flex-col sm:flex-row items-center gap-4">
+            <div className="w-full sm:w-32 shrink-0">
+              <RealPhoto
+                spec={getScienceChapterPhotoSpec('sci-ch-1')}
+                alt="Tata Surya dan Penemuan Sains"
+                className="w-full h-24 border border-slate-100"
+                fallback={<LandmarkIllustration visualType="liberty" className="w-full h-24" />}
+              />
+            </div>
+            <div className="text-center sm:text-left">
+              <p className="text-xs font-extrabold text-emerald-700 tabular-nums">
+                Kategori Sains · {scienceCompletedCount}/{SCIENCE_CHAPTERS.length} Bab Selesai
+              </p>
+              <h2 className="font-display font-bold text-xl text-slate-800 mt-0.5">
+                Sains, Antariksa &amp; Penemuan
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Jelajahi Teleskop James Webb, listrik Tesla, program pertama Ada Lovelace, terumbu karang, dan panel surya!
+              </p>
+            </div>
+          </div>
+
+          <button
+            onClick={() => onNavigate('science')}
+            className="w-full game-btn-3d cursor-pointer px-5 py-3 rounded-2xl bg-[#65D69A] hover:bg-[#4dc988] text-white font-display font-bold text-sm sm:text-base shadow-[0_4px_0_#2EA065] flex items-center justify-center gap-2 whitespace-nowrap"
+          >
+            <Atom className="w-4 h-4" />
+            Jelajahi Sains &amp; Penemuan
+          </button>
+        </section>
+      </div>
 
       {/* Bottom 3 Sections: Daily Missions, My Achievements, My Collection */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

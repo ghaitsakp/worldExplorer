@@ -15,6 +15,7 @@ import {
 import { COUNTRIES, getCountryById, getCountryMusicTheme } from './data/countries';
 import { WW1_CHAPTERS } from './data/ww1History';
 import { WW2_CHAPTERS } from './data/ww2History';
+import { SCIENCE_CHAPTERS } from './data/scienceHistory';
 import { getLevelInfo } from './data/achievements';
 import {
   getTodayKey,
@@ -39,6 +40,7 @@ import { WorldMapPage } from './components/pages/WorldMapPage';
 import { CountryExplorerPage } from './components/pages/CountryExplorerPage';
 import { HistoryAdventurePage } from './components/pages/HistoryAdventurePage';
 import { WorldWarEra, WW2HistoryPage } from './components/pages/WW2HistoryPage';
+import { ScienceExplorerPage } from './components/pages/ScienceExplorerPage';
 import { ActiveMiniGameType, MiniGamesPage } from './components/pages/MiniGamesPage';
 import { QuizResultsPage } from './components/pages/QuizResultsPage';
 import { AchievementsPage } from './components/pages/AchievementsPage';
@@ -362,6 +364,8 @@ export default function App() {
         ? WW1_CHAPTERS
         : countryId === 'ww2'
         ? WW2_CHAPTERS
+        : countryId === 'science'
+        ? SCIENCE_CHAPTERS
         : getCountryById(countryId).chapters;
 
     if (alreadyCompleted) {
@@ -671,6 +675,15 @@ export default function App() {
             authLoading={authLoading}
             onGoogleLogin={handleGoogleLogin}
             onNavigate={navigate}
+            onStartMiniGame={(game) => {
+              setMiniGameStart((prev) => ({
+                game,
+                countryId: undefined,
+                key: prev.key + 1,
+              }));
+              setPage('minigames');
+              window.scrollTo({ top: 0, behavior: 'auto' });
+            }}
             onOpenCountry={handleVisitCountry}
             onClaimDailyMission={handleClaimDailyMission}
           />
@@ -737,6 +750,17 @@ export default function App() {
           />
         )}
 
+        {page === 'science' && (
+          <ScienceExplorerPage
+            progress={progress}
+            onBackHome={() => navigate('home')}
+            onVisitCountry={handleVisitCountry}
+            onCompleteScienceChapter={(chapterId) => handleCompleteChapter('science', chapterId)}
+            onSound={(t) => playSound(t, progress.settings.soundEffects)}
+            onFinishScienceQuiz={handleFinishMiniGame}
+          />
+        )}
+
         {page === 'minigames' && (
           <MiniGamesPage
             key={miniGameStart.key}
@@ -763,6 +787,10 @@ export default function App() {
               if (nextGame === 'ww2-quiz') {
                 setWorldWarEra('ww2');
                 navigate('ww2');
+                return;
+              }
+              if (nextGame === 'science-quiz') {
+                navigate('science');
                 return;
               }
               setMiniGameStart((prev) => ({
